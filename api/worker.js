@@ -3,6 +3,7 @@
    ٢) GET  /api/stats      (ترويسة x-stats-key)      → أرقامٌ لك وحدك
    ٣) POST /api/subscribe  {id, sub, times}         → اشتراكُ إشعارات الصلاة (اختياريّ)
    ٤) POST /api/unsubscribe {id}
+   ٥م) POST /api/profile {id,name,country,lang} · POST /api/profile/delete · GET /api/profiles (x-stats-key) — الاسمُ والدولةُ اختياريّان
    ٥) GET  /api/next?id=   → اسمُ الصلاة التي حان وقتُها (يقرؤه عاملُ الخدمة عند وصول الإشعار)
    ٦) scheduled (كلَّ دقيقة) → يوقظ الأجهزةَ عند مواعيد الصلاة.
    الأسرار: جدولُ cfg في D1 (STATS_KEY ، VAPID_*). يمكن تجاوزُها بمتغيّراتِ بيئةٍ بالاسم نفسه. */
@@ -20,6 +21,13 @@ const cors = (req) => ({
 const json = (req, data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', ...cors(req) } });
 const okId = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(s);
+
+let profilesReady = false;
+async function ensureProfiles(env) {
+if (profilesReady) return;
+await env.DB.prepare('CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT \'\', country TEXT NOT NULL DEFAULT \'\', lang TEXT, created TEXT NOT NULL, updated TEXT NOT NULL)').run();
+profilesReady = true;
+}
 
 export default {
   async fetch(req, env) {
@@ -96,6 +104,40 @@ export default {
         let best = null;                       // أقربُ موعدٍ مضى خلال ١٥ دقيقة
         for (const [t, k] of list) if (t <= now && now - t < 15 * 60e3) best = [t, k];
         return json(req, best ? { ok: true, key: best[1], name: PRAYER_AR[best[1]], at: best[0] } : { ok: false });
+      }
+      if (url.pathname === '/api/profile' && req.method === 'POST') {
+      await ensureProfiles(env);
+      const b = await req.json().catch(() => ({}));
+      if (!okId(b.id)) return json(req, { ok: false }, 400);
+      const clean = (s, n) => String(s || '').replace(/[\u0000-\u001F\u007F<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+      const name = clean(b.name, 40), country = clean(b.country, 40), lang = clean(b.lang, 5), d = day();
+      if (!name && !country) {
+      await env.DB.prepare('DELETE FROM profiles WHERE id=?1').bind(b.id).run();
+      return json(req, { ok: true, removed: true });
+      }
+      await env.DB.prepare(
+      `INSERT INTO profiles(id,name,country,lang,created,updated) VALUES(?1,?2,?3,?4,?5,?5)
+      ON CONFLICT(id) DO UPDATE SET name=?2, country=?3, lang=?4, updated=?5`
+      ).bind(b.id, name, country, lang, d).run();
+      return json(req, { ok: true });
+      }
+      if (url.pathname === '/api/profile/delete' && req.method === 'POST') {
+      await ensureProfiles(env);
+      const b = await req.json().catch(() => ({}));
+      if (!okId(b.id)) return json(req, { ok: false }, 400);
+      await env.DB.prepare('DELETE FROM profiles WHERE id=?1').bind(b.id).run();
+      return json(req, { ok: true, removed: true });
+      }
+      if (url.pathname === '/api/profiles' && req.method === 'GET') {
+      const sk = await cfgGet(env, 'STATS_KEY');
+      if (!sk || req.headers.get('x-stats-key') !== sk) return json(req, { ok: false }, 401);
+      await ensureProfiles(env);
+      const total = await env.DB.prepare('SELECT COUNT(*) n FROM profiles').first();
+      const byCountry = (await env.DB.prepare(
+      'SELECT country c, COUNT(*) n FROM profiles WHERE country<>\'\' GROUP BY country ORDER BY n DESC LIMIT 30').all()).results;
+      const latest = (await env.DB.prepare(
+      'SELECT name, country, lang, created FROM profiles ORDER BY created DESC, rowid DESC LIMIT 100').all()).results;
+      return json(req, { ok: true, total: total.n, byCountry, latest });
       }
       return json(req, { ok: false }, 404);
     } catch (e) {
