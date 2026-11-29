@@ -166,7 +166,11 @@ self.addEventListener('push', event => {
         const cfg = await hit.json();
         const r = await fetch(cfg.api + '/api/next?id=' + encodeURIComponent(cfg.id));
         const j = await r.json();
-        if (j && j.ok && j.name) title = 'حان وقتُ صلاةِ ' + j.name;
+        if (j && j.ok && j.name) {
+          title = 'حان وقتُ صلاةِ ' + j.name;
+          const who = typeof j.who === 'string' ? j.who.trim().slice(0, 40) : '';
+          if (who) body = 'يا ' + who + '، قُم إلى صلاتِك — أرِحنا بها يا بلال';
+        }
       }
     } catch (e) {}
     await self.registration.showNotification(title, {

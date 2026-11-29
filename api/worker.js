@@ -78,8 +78,8 @@ export default {
           return json(req, { ok: false }, 400);
         const now = Date.now();
         const times = b.times
-          .filter(t => Array.isArray(t) && Number.isFinite(t[0]) && PRAYER_AR[t[1]] && t[0] > now - 3600e3 && t[0] < now + 9 * 864e5)
-          .slice(0, 60);
+          .filter(t => Array.isArray(t) && Number.isFinite(t[0]) && PRAYER_AR[t[1]] && t[0] > now - 3600e3 && t[0] < now + 15 * 864e5)
+          .slice(0, 80);
         await env.DB.prepare(
           `INSERT INTO subs(id,endpoint,times,sent_to) VALUES(?1,?2,?3,?4)
            ON CONFLICT(id) DO UPDATE SET endpoint=?2, times=?3`
@@ -103,7 +103,11 @@ export default {
         const list = JSON.parse(r.times);
         let best = null;                       // أقربُ موعدٍ مضى خلال ١٥ دقيقة
         for (const [t, k] of list) if (t <= now && now - t < 15 * 60e3) best = [t, k];
-        return json(req, best ? { ok: true, key: best[1], name: PRAYER_AR[best[1]], at: best[0] } : { ok: false });
+        let who = '';
+        if (best) {                              // اسمُ صاحب الجهاز إن سجّله (اختياريّ)
+          try { await ensureProfiles(env); who = (await env.DB.prepare('SELECT name FROM profiles WHERE id=?1').bind(id).first())?.name || ''; } catch (e) {}
+        }
+        return json(req, best ? { ok: true, key: best[1], name: PRAYER_AR[best[1]], at: best[0], who } : { ok: false });
       }
       if (url.pathname === '/api/profile' && req.method === 'POST') {
       await ensureProfiles(env);

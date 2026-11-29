@@ -20310,7 +20310,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-29-api2';
+  window.ZAHIM_STAMP = 'zahim-2026-11-29-notify';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -23272,10 +23272,10 @@ else zxBootTsbShape();
     }catch(e){}
   }
 
-  /* ٢) مواعيدُ الأسبوع القادم من حساب التطبيق نفسِه (الطريقةُ والمذهبُ التي اختارها المستخدم) */
+  /* ٢) مواعيدُ أسبوعين قادمين من حساب التطبيق نفسِه (الطريقةُ والمذهبُ التي اختارها المستخدم) */
   function weekTimes(){
     var out=[], keys=['fajr','dhuhr','asr','maghrib','isha'], base=new Date();
-    for(var i=0;i<7;i++){
+    for(var i=0;i<14;i++){
       var d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i,12,0,0);
       var T=ZahimDay.times(d), midnight=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
       keys.forEach(function(k){ if(typeof T[k]==='number') out.push([Math.round(midnight+T[k]*60000),k]); });
@@ -23325,6 +23325,12 @@ else zxBootTsbShape();
     statsOn:function(){ return ls(K_OFF)!=='1'; }
   };
   window.addEventListener('load',function(){ setTimeout(function(){ ping(); sync(); },4000); });
+  /* إعادةُ مزامنةٍ تلقائيّة: كلَّما عاد التطبيقُ إلى الواجهة بعد ست ساعات فأكثر يتجدّد الأسبوعان، فلا تنقطع المواعيد */
+  var lastSync=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden||Date.now()-lastSync<6*3600e3) return;
+    lastSync=Date.now(); try{ sync(); }catch(e){}
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7f11bad37028446693a75bd93a666f0b"}'></script><!-- End Cloudflare Web Analytics -->
