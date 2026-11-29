@@ -20310,7 +20310,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-29-design';
+  window.ZAHIM_STAMP = 'zahim-2026-11-29-api2';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -23242,7 +23242,7 @@ else zxBootTsbShape();
 <script>
 (function(){
   'use strict';
-  var CFG = window.ZAHIM_CLOUD = window.ZAHIM_CLOUD || { api: 'https://zahim-api.ara1979fat.workers.dev', vapid: 'BC983sKACMaI1Lz6GjpqAc6HijEComEMuiVT9JUaaFEgDyIcNWOYzIzNIGEIo9Hhu5KegLNjkcD9IfFGrQhrs3M' };
+  var CFG = window.ZAHIM_CLOUD = window.ZAHIM_CLOUD || { api: 'https://zahim-api.ara2030fat.workers.dev' };
   var K_ID='zahim_install_id', K_OFF='zahim_stats_off', K_PING='zahim_ping_day', K_NOTIF='zahim_notif_on';
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
   function ready(){ return !!(CFG.api && /^https:\/\//.test(CFG.api)); }
