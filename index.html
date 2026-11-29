@@ -49,9 +49,9 @@
 
     function zxShowGate(){
       zxMarkSeen('zahim_intro_shown_v1');
-      var l = localStorage.getItem('zahim_lang_v1');
-      if(l) localStorage.setItem('zahim_intro_lang', l);   // وإلّا اهتدى التعريفُ بنفسه
-      location.replace('intro.html?g=1');   // علامةُ المجيء من البوّابة
+      /* لا تحويلَ إلى صفحة التعريف: الرابطُ يدخل التطبيقَ مباشرةً.
+         الزائرُ الجديد تظهر له لوحةُ الإعداد وحدها (المدينة والاسم)،
+         والتعريفُ متاحٌ دائمًا من الإعدادات ← «كيف تستخدم زاحِم». */
     }
 
     /* قبل إظهار بوّابة التثبيت: اسأل المتصفّح نفسه — هل هذا الجهازُ
@@ -20310,7 +20310,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-29-splash2';
+  window.ZAHIM_STAMP = 'zahim-2026-11-29-direct';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
