@@ -20321,7 +20321,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-30-upd';
+  window.ZAHIM_STAMP = 'zahim-2026-12-01-dzk';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -21043,7 +21043,26 @@ body.theme-dark .zx-sw{
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) wake(); });
   /* المتصفّح لا يبدأ الصوتَ قبل لمسةٍ من المستخدم؛ فأوّلُ لمسةٍ بعد الفتح توقظ السياق */
   document.addEventListener('pointerdown',function(){ if(st.on) ensureCtx(); },{passive:true});
-  document.addEventListener('DOMContentLoaded',function(){ load(); paint(); arm(); wake(); });
+  document.addEventListener('DOMContentLoaded',function(){ load(); paint(); arm(); wake(); invite(); });
+  /* دعوةٌ هادئةٌ مرّةً واحدةً: لا يُفعَّل الصوتُ وحده أبدًا — المستخدمُ قد يكون في مسجدٍ أو عملٍ أو نوم */
+  function invite(){
+    var seen=null; try{ seen=localStorage.getItem('zahim_dzk_invited')||localStorage.getItem(KEY); }catch(e){}
+    if(seen||st.on) return;
+    var tries=0;
+    setTimeout(function go(){
+      /* لا تُزاحم جولةَ التعريف أو نافذةً مفتوحة أو شريطَ التحديث: تُؤجَّل وتُعاد المحاولة */
+      var busy=document.hidden||$('zxUpd')||document.querySelector('.zt-wrap.open,.zx-backdrop.open,.zw-backdrop.open');
+      if(busy){ if(++tries<12) setTimeout(go,30000); return; }
+      var ar=true; try{ ar=ZahimI18n.lang()==='ar'; }catch(e){}
+      try{ localStorage.setItem('zahim_dzk_invited','1'); }catch(e){}
+      var b=document.createElement('button'); b.type='button'; b.id='dzkInvite'; b.className='zx-upd';
+      b.innerHTML='<span class="zx-upd-dot"></span><span class="zx-upd-txt"><b>'+(ar?'الذكر المسموع':'Spoken dhikr')+'</b><i>'+(ar?'تذكيرٌ صوتيٌّ هادئ كل بضع دقائق':'A gentle spoken reminder every few minutes')+'</i></span><span class="zx-upd-go">'+(ar?'فعِّله':'Turn on')+'</span>';
+      var gone=function(){ if(b.parentNode) b.parentNode.removeChild(b); };
+      b.onclick=function(){ gone(); if(!st.on) window.dzkToggle(); };
+      document.body.appendChild(b); requestAnimationFrame(function(){ b.classList.add('in'); });
+      setTimeout(gone,14000);
+    },45000);
+  }
 })();
 </script>
 
