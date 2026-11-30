@@ -9193,10 +9193,10 @@ ZahimI18n.load('en', {
   '«لن يزال عليك من الله حافظ، ولا يقربك شيطان حتى تصبح»': '“A guardian from Allah will remain with you, and no devil will come near you until morning”',
   'من قالها ثم دعا استجيب له': 'Whoever says it then makes supplication, it is answered',
   'فُتحت له أبواب الجنة الثمانية': 'the eight gates of Paradise are opened for him',
-  'غُفر له ذنبه': 'his sins are forgiven',
+  'غُفر له ما تقدّم من ذنبه': 'his sins are forgiven',
   'حلّت له شفاعتي يوم القيامة': 'my intercession is granted to him on the Day of Resurrection',
   'غُفر له ما تقدم من ذنبه': 'his past sins are forgiven',
-  'غُفر له ذنبه': 'his sin is forgiven',
+  'غُفر له ما تقدّم من ذنبه': 'his sin is forgiven',
   'فُتحت له أبواب الجنة الثمانية': 'the eight gates of Paradise are opened for him',
   'حلّت له شفاعتي يوم القيامة': 'my intercession becomes due for him on the Day of Resurrection',
   'كتب الله له ألف ألف حسنة': 'Allah records for him a thousand thousand good deeds',
@@ -9592,7 +9592,7 @@ ZahimI18n.load('id', {
   'من قالها ثم دعا استجيب له': 'Barangsiapa mengucapkannya lalu berdoa, doanya dikabulkan',
   'الفضل': 'Keutamaan',
   'غُفر له ما تقدم من ذنبه': 'diampuni dosanya yang telah lalu',
-  'غُفر له ذنبه': 'diampuni dosanya',
+  'غُفر له ما تقدّم من ذنبه': 'diampuni dosanya',
   'فُتحت له أبواب الجنة الثمانية': 'dibukakan untuknya delapan pintu Surga',
   'حلّت له شفاعتي يوم القيامة': 'berhak baginya syafaatku pada Hari Kiamat',
   'كتب الله له ألف ألف حسنة': 'Allah mencatat untuknya sejuta kebaikan',
@@ -9971,7 +9971,7 @@ ZahimI18n.load('ms', {
   'من قالها ثم دعا استجيب له': 'Sesiapa yang menyebutnya kemudian berdoa, doanya diperkenankan',
   'الفضل': 'Fadilat',
   'غُفر له ما تقدم من ذنبه': 'diampunkan dosanya yang terdahulu',
-  'غُفر له ذنبه': 'diampunkan dosanya',
+  'غُفر له ما تقدّم من ذنبه': 'diampunkan dosanya',
   'فُتحت له أبواب الجنة الثمانية': 'dibukakan untuknya lapan pintu Syurga',
   'حلّت له شفاعتي يوم القيامة': 'layak baginya syafaatku pada Hari Kiamat',
   'كتب الله له ألف ألف حسنة': 'Allah mencatat untuknya sejuta kebaikan',
@@ -14387,7 +14387,7 @@ const DHIKR_DATA = {
     icon: '',
     color: '#0F6E76',
     items: [
-      { text: 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا', translation: 'يُقال بعد ترديد الشهادتين خلف المؤذن — رواه مسلم', repeat: 1, fadl: 'غُفر له ذنبه' },
+      { text: 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا', translation: 'يُقال بعد ترديد الشهادتين خلف المؤذن — رواه مسلم', repeat: 1, fadl: 'غُفر له ما تقدّم من ذنبه' },
       { text: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', translation: 'بعد الفراغ من الأذان — رواه البخاري', repeat: 1, fadl: 'حلّت له شفاعتي يوم القيامة' },
     ]
   },
@@ -20324,7 +20324,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-30-backup';
+  window.ZAHIM_STAMP = 'zahim-2026-11-30-fadl';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
