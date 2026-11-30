@@ -7142,6 +7142,25 @@ var ZahimHadithID = {
 
 };
 </script>
+<style id="zx-fit">
+/* ═══ القرصُ يُقاس بما تبقّى من الشاشة، لا بعرضها وحده ═══
+   على الجوّالات العريضة القصيرة (متصفّحٌ بشريطَين مثلًا) كان القرصُ يكبر بالعرض
+   فيدفع «ميدان الطاعة» والعبارةَ تحتَه خلفَ الرصيف، ويتمرّر المحتوى تحت الشريط العلوي.
+   الباقي من الشاشة = الارتفاع − (الشريط العلوي + سطر الصلاة + ميدان الطاعة + العبارة + الرصيف). */
+@media (max-height:940px){
+  .compass-wrap{ width:min(94%, 620px, max(190px, calc(100dvh - 410px))) !important; }
+}
+@media (min-height:781px) and (max-height:940px){
+  .compass-wrap{ width:min(94%, 620px, calc(100dvh - 422px)) !important; }
+}
+@media (max-height:600px) and (max-width:340px){
+  .compass-wrap{ width:min(94%, 620px, max(190px, calc(100dvh - 324px))) !important; }
+}
+@media (min-height:601px) and (max-height:780px) and (max-width:340px){
+  .compass-wrap{ width:min(94%, 620px, max(190px, calc(100dvh - 396px))) !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -20321,7 +20340,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-01-dzk';
+  window.ZAHIM_STAMP = 'zahim-2026-12-01-fit';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
