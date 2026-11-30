@@ -17,9 +17,10 @@
    فتبدّلُ الرابط وحدَه يُلزم المتصفّحَ بجلبِ نسخةٍ جديدةٍ وتفعيلها،
    ولا يحتاج هذا الملفُّ إلى تحرير ولا إلى رفعٍ بعد اليوم. */
 const VERSION = (function(){
-  try{ return new URL(self.location.href).searchParams.get('v') || 'zahim-dev'; }
-  catch(e){ return 'zahim-dev'; }
+  try{ return new URL(self.location.href).searchParams.get('v') || 'zahim-v2'; }
+  catch(e){ return 'zahim-v2'; }
 })();
+const stampOf = t => ((t.match(/ZAHIM_STAMP\s*=\s*'([^']+)'/) || [])[1]) || '';
 const SHELL   = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 
@@ -84,8 +85,23 @@ self.addEventListener('fetch', event => {
         catch (e) { return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error(); }
       }
       const cached = await cache.match('./index.html');
-      const refresh = fetch(req).then(res => {
-        if (res && res.ok) cache.put('./index.html', res.clone());
+      const before = cached ? cached.clone() : null;   /* نسخةٌ للمقارنة قبل أن يُستهلك الجسم */
+      const refresh = fetch(req.url, { cache: 'no-cache' }).then(async res => {
+        if (res && res.ok) {
+          const fresh = res.clone();
+          await cache.put('./index.html', res.clone());
+          /* نُخبر الصفحةَ المفتوحة بوجود نسخةٍ أحدث — مرّةً لكلّ ختمٍ جديد، بعد أن صارت محفوظةً فعلًا */
+          try {
+            if (before) {
+              const [a, b] = await Promise.all([before.text(), fresh.text()]);
+              const sa = stampOf(a), sb = stampOf(b);
+              if (sb && sa !== sb) {
+                const all = await self.clients.matchAll({ type: 'window' });
+                all.forEach(c => c.postMessage({ type: 'zahim-new-version', stamp: sb }));
+              }
+            }
+          } catch (e) {}
+        }
         return res;
       }).catch(() => null);
       if (cached) { event.waitUntil(refresh); return cached; }

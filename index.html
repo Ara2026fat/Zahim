@@ -20202,24 +20202,22 @@ window.addEventListener('popstate', function(){
   // عاملُ الخدمة: يُسجَّل على https فقط — وعلى ملفٍ محفوظ يُتجاوَز بلا خطأ
   if('serviceWorker' in navigator && location.protocol === 'https:'){
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js?v=' + (window.ZAHIM_STAMP || 'zahim-dev')).then(function(reg){
-        /* ═══ مراقبةُ التحديث ═══
-           نسخةٌ جديدةٌ تنزل في صمتٍ ثمّ تنتظر إغلاقَ كلّ النوافذ —
-           وقد تمضي أيّامٌ والمرءُ على القديم لا يدري. فنُخبره. */
-        function watch(w){
-          if(!w) return;
-          w.addEventListener('statechange', function(){
-            if(w.state === 'installed' && navigator.serviceWorker.controller) zxUpdateBar(w);
-          });
-        }
-        if(reg.waiting && navigator.serviceWorker.controller) zxUpdateBar(reg.waiting);
-        watch(reg.installing);
-        reg.addEventListener('updatefound', function(){ watch(reg.installing); });
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        /* التحديثُ يُعلَن من عاملِ الخدمة نفسِه حين يجلب نسخةً أحدث ويحفظها —
+           فلا يتكرّر الشريط، وتظهر النسخةُ الجديدةُ فعلًا بعد اللمس. */
         setInterval(function(){ try{ reg.update(); }catch(e){} }, 3600000);
         document.addEventListener('visibilitychange', function(){
           if(!document.hidden){ try{ reg.update(); }catch(e){} }
         });
       }).catch(function(){});
+      navigator.serviceWorker.addEventListener('message', function(e){
+        var d = e.data;
+        if(!d || d.type !== 'zahim-new-version' || !d.stamp) return;
+        if(d.stamp === window.ZAHIM_STAMP) return;
+        var seen = ''; try{ seen = localStorage.getItem('zahim_upd_seen') || ''; }catch(x){}
+        if(seen === d.stamp) return;
+        zxUpdateBar(d.stamp);
+      });
       var reloaded = false;
       /* النسخةُ الجديدةُ تتسلّم في الخلفية، ولا يُعاد تحميلُ الصفحة تحت يد
          المستخدم وهو يقرأ أو يسبّح: يُنتظر حتى يغادر التطبيق (أو يعود إليه)،
@@ -20238,7 +20236,7 @@ window.addEventListener('popstate', function(){
     });
   }
   /* شريطُ التحديث: يظهر مرّةً ولا يُلحّ */
-  window.zxUpdateBar = function(worker){
+  window.zxUpdateBar = function(stamp){
     if(document.getElementById('zxUpd')) return;
     var ar = true; try{ ar = ZahimI18n.lang() === 'ar'; }catch(e){}
     var bar = document.createElement('button');
@@ -20250,8 +20248,8 @@ window.addEventListener('popstate', function(){
       + '<span class="zx-upd-go">' + (ar ? 'حدِّث' : 'Update') + '</span>';
     bar.onclick = function(){
       bar.classList.add('busy');
-      try{ worker.postMessage({ type: 'SKIP_WAITING' }); }catch(e){}
-      setTimeout(function(){ location.reload(); }, 2000);
+      try{ localStorage.setItem('zahim_upd_seen', stamp || ''); }catch(x){}
+      location.reload();
     };
     document.body.appendChild(bar);
     requestAnimationFrame(function(){ bar.classList.add('in'); });
@@ -20323,7 +20321,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-30-lean';
+  window.ZAHIM_STAMP = 'zahim-2026-11-30-upd';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
