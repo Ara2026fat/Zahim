@@ -3,6 +3,7 @@
    ٢) GET  /api/stats      (ترويسة x-stats-key)      → أرقامٌ لك وحدك
    ٣) POST /api/subscribe  {id, sub, times}         → اشتراكُ إشعارات الصلاة (اختياريّ)
    ٤) POST /api/unsubscribe {id}
+   ٥ب) POST /api/backup {code,data} · POST /api/restore {code} · POST /api/backup/delete {code} — نسخةُ التقدّم بكودٍ سرّيّ
    ٥م) POST /api/profile {id,name,country,lang} · POST /api/profile/delete · GET /api/profiles (x-stats-key) — الاسمُ والدولةُ اختياريّان
    ٥) GET  /api/next?id=   → اسمُ الصلاة التي حان وقتُها (يقرؤه عاملُ الخدمة عند وصول الإشعار)
    ٦) scheduled (كلَّ دقيقة) → يوقظ الأجهزةَ عند مواعيد الصلاة.
@@ -27,6 +28,21 @@ async function ensureProfiles(env) {
 if (profilesReady) return;
 await env.DB.prepare('CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT \'\', country TEXT NOT NULL DEFAULT \'\', lang TEXT, created TEXT NOT NULL, updated TEXT NOT NULL)').run();
 profilesReady = true;
+}
+
+
+/* ── نسخةُ التقدّم الاحتياطيّة: كودٌ قصير يعرفه صاحبُه فقط ──
+   يُخزَّن بصمةُ الكود (SHA-256) لا الكودُ نفسُه، فلا يقرؤه الخادمُ ولا يُخمَّن. */
+let backupsReady = false;
+async function ensureBackups(env) {
+  if (backupsReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS backups (h TEXT PRIMARY KEY, data TEXT NOT NULL, updated TEXT NOT NULL)').run();
+  backupsReady = true;
+}
+const okCode = (c) => typeof c === 'string' && /^[A-HJ-KM-NP-Z2-9]{12}$/.test(c);
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export default {
@@ -143,6 +159,33 @@ export default {
       'SELECT name, country, lang, created FROM profiles ORDER BY created DESC, rowid DESC LIMIT 100').all()).results;
       return json(req, { ok: true, total: total.n, byCountry, latest });
       }
+      if (url.pathname === '/api/backup' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!okCode(b.code) || typeof b.data !== 'string' || b.data.length < 2 || b.data.length > 262144) return json(req, { ok: false }, 400);
+        await ensureBackups(env);
+        await env.DB.prepare(
+          `INSERT INTO backups(h,data,updated) VALUES(?1,?2,?3)
+           ON CONFLICT(h) DO UPDATE SET data=?2, updated=?3`
+        ).bind(await sha256hex(b.code), b.data, new Date().toISOString()).run();
+        return json(req, { ok: true });
+      }
+
+      if (url.pathname === '/api/restore' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!okCode(b.code)) return json(req, { ok: false }, 400);
+        await ensureBackups(env);
+        const row = await env.DB.prepare('SELECT data, updated FROM backups WHERE h=?1').bind(await sha256hex(b.code)).first();
+        return row ? json(req, { ok: true, data: row.data, updated: row.updated }) : json(req, { ok: false }, 404);
+      }
+
+      if (url.pathname === '/api/backup/delete' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!okCode(b.code)) return json(req, { ok: false }, 400);
+        await ensureBackups(env);
+        await env.DB.prepare('DELETE FROM backups WHERE h=?1').bind(await sha256hex(b.code)).run();
+        return json(req, { ok: true });
+      }
+
       return json(req, { ok: false }, 404);
     } catch (e) {
       return json(req, { ok: false, error: 'server' }, 500);

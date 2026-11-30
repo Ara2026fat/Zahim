@@ -5754,6 +5754,14 @@ body.theme-dark .zw-field span{color:var(--gold-light);}
   color:var(--text);background:transparent;border:1px solid var(--zd-frame);}
 .zw-status{min-height:22px;text-align:center;font-size:13px;color:var(--gold-ink);margin-top:10px;}
 body.theme-dark .zw-status{color:var(--gold-light);}
+/* نسخةُ التقدّم */
+.zb-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:2px;text-align:center;
+  color:var(--text);background:var(--card-bg,#fff);border:1px solid var(--zd-frame-soft,rgba(184,137,46,.35));border-radius:14px;padding:12px 8px;margin:0 0 6px;user-select:all;}
+.zb-last{text-align:center;font-size:12.5px;color:var(--muted);margin:0 0 12px;}
+.zb-link{display:block;margin:12px auto 4px;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;}
+.zb-restore{margin-top:14px;}
+.zb-restore input{text-align:center;letter-spacing:2px;text-transform:uppercase;}
+#zbSheet .zw-actions{margin-bottom:6px;}
 @media (prefers-reduced-motion:reduce){.zw-sheet{transition:none;}}
 
 /* ====== الذكر المسموع ====== */
@@ -18168,6 +18176,9 @@ function showToast(msg){
     <p class="zx-hint">ما يخصّ التطبيقَ نفسَه: هويّتك فيه، وأثرُ أيّامك، وطريقُ التواصل.</p>
     <div class="zx-row" onclick="zxEditWho()">
       <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.4"/><path d="M5 19.4c0-3.3 3.1-5.4 7-5.4s7 2.1 7 5.4"/></svg></span><span class="zx-row-label">اسمك ودولتك<i>يظهران في التحيّة وحدها</i></span><span class="zx-row-value" id="zxWho">—</span></div>
+    <div class="zx-row" onclick="zbOpen()">
+      <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 11v6m0 0-2.4-2.4M12 17l2.4-2.4"/></svg></span><span class="zx-row-label">نسخة تقدّمك<i>كودٌ قصير يعيده على أي جهاز</i></span><span class="zx-row-chev">←</span>
+    </div>
       <!-- تنزيلٌ صريحٌ لا صامت: يرى المستخدمُ أنّ هناك شيئًا يُنزَّل
            لتعمل ميزتا البحث والآيات المتشابهة فورًا، بدل انتظارٍ غير
            مفسَّرٍ أوّل مرّةٍ يلمس فيها العلامة داخل المصحف. -->
@@ -20313,7 +20324,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-30-privacy';
+  window.ZAHIM_STAMP = 'zahim-2026-11-30-backup';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -21153,6 +21164,165 @@ body.theme-dark .zx-sw{
 })();
 </script>
 
+<div class="zx-backdrop zw-backdrop" id="zbBack" onclick="zbClose()"></div>
+<div class="zw-sheet" id="zbSheet" role="dialog" aria-modal="true" aria-labelledby="zbTitle" aria-hidden="true">
+  <div class="zw-grip"></div>
+  <div class="zw-title" id="zbTitle">نسخة تقدّمك</div>
+  <p class="zw-sub" id="zbSub"></p>
+  <div id="zbHave" hidden>
+    <div class="zb-code" id="zbCode" dir="ltr" aria-label="كود النسخة"></div>
+    <div class="zb-last" id="zbLast"></div>
+    <div class="zw-actions">
+      <button type="button" class="zw-save" id="zbNow" onclick="zbSaveNow()">احفظ الآن</button>
+      <button type="button" class="zw-clear" id="zbCopy" onclick="zbCopy()">انسخ الكود</button>
+    </div>
+    <button type="button" class="zb-link" id="zbStop" onclick="zbStop()">إيقاف النسخة الاحتياطية وحذفها</button>
+  </div>
+  <div id="zbNone" hidden>
+    <div class="zw-actions">
+      <button type="button" class="zw-save" id="zbMake" onclick="zbMake()">أنشئ كود نسخة</button>
+    </div>
+  </div>
+  <label class="zw-field zb-restore"><span id="zbRLabel">عندي كود من جهاز آخر</span>
+    <input id="zbInput" type="text" maxlength="19" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label>
+  <div class="zw-actions"><button type="button" class="zw-clear" id="zbRestore" onclick="zbRestore()">استرجع تقدّمي</button></div>
+  <p class="zw-note" id="zbNote"></p>
+  <div class="zw-status" id="zbStatus" role="status" aria-live="polite"></div>
+</div>
+<script>
+/* ═══ نسخةُ التقدّم الاحتياطيّة ═══
+   كودٌ سرّيّ من ١٢ خانة يُنشأ على الجهاز. يُحفظ على الخادم تقدّمُك وإعداداتُك مشفَّرةً بالعنوان لا بالكلمة:
+   من لا يعرف الكودَ لا يصل إليها، ولا يطلب زاحِم بريدًا ولا كلمةَ سرّ.
+   يُنسخ احتياطيًّا آليًّا مرّةً كلَّ ١٢ ساعة بعد إنشاء الكود، ولا يُرفع شيءٌ قبل ذلك. */
+(function(){
+  'use strict';
+  var CODE='zahim_bk_code', AT='zahim_bk_at';
+  var ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var SKIP=/install_id|device_id|who_sent|owner_pin|dismissed|_cache|^zahim_bk_|push|vapid/i;
+  var MAX_ONE=80000, MAX_ALL=240000;
+  var T={
+    ar:{title:'نسخة تقدّمك',
+      subNone:'احفظ تقدّمك وإعداداتك بكودٍ قصير، واسترجعها على أي جهاز. لا بريد ولا كلمة سرّ.',
+      subHave:'كودُك سرّيّ: من يعرفه يستطيع استرجاع تقدّمك، فلا تشاركه.',
+      make:'أنشئ كود نسخة',now:'احفظ الآن',copy:'انسخ الكود',stop:'إيقاف النسخة الاحتياطية وحذفها',
+      rlabel:'عندي كود من جهاز آخر',restore:'استرجع تقدّمي',confirm:'يستبدل تقدّمَك الحاليَّ — اضغط للتأكيد',
+      note:'يُحفظ: تقدّمك في الأوراد والمصحف والتسبيح وإعداداتك. لا يُحفظ: موقعك الدقيق ولا أيّ بيانٍ عن غيرك.',
+      last:'آخر حفظ: ',never:'لم يُحفظ بعد',saved:'حُفظ تقدّمك',copied:'نُسخ الكود',offline:'تعذّر الاتصال، سيُعاد لاحقًا',
+      bad:'اكتب الكود كاملًا (١٢ خانة)',nf:'لا توجد نسخة بهذا الكود',restoring:'جارٍ الاسترجاع…',done:'تمّ الاسترجاع',stopped:'حُذفت النسخة الاحتياطية'},
+    en:{title:'Back up your progress',
+      subNone:'Save your progress and settings with a short code and restore them on any device. No email, no password.',
+      subHave:'Your code is secret: anyone who knows it can restore your progress, so do not share it.',
+      make:'Create a backup code',now:'Save now',copy:'Copy code',stop:'Turn off and delete my backup',
+      rlabel:'I have a code from another device',restore:'Restore my progress',confirm:'This replaces your current progress — tap to confirm',
+      note:'Saved: your progress in adhkar, Quran and tasbih, and your settings. Not saved: your precise location or any data about others.',
+      last:'Last saved: ',never:'Not saved yet',saved:'Progress saved',copied:'Code copied',offline:'Could not connect; it will retry later',
+      bad:'Enter the full code (12 characters)',nf:'No backup found for this code',restoring:'Restoring…',done:'Restored',stopped:'Backup deleted'}
+  };
+  function L(){ var l='ar'; try{ l=ZahimI18n.lang(); }catch(e){} return T[l]?l:(l==='ar'?'ar':'en'); }
+  function t(){ return T[L()]; }
+  function $(i){ return document.getElementById(i); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
+  function api(){ try{ return (window.ZAHIM_CLOUD&&ZAHIM_CLOUD.api)||''; }catch(e){ return ''; } }
+  function fmt(c){ return c.replace(/(.{4})(?=.)/g,'$1-'); }
+  function norm(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[OI]/g,function(m){return m==='O'?'0':'1';}); }
+  function okCode(c){ return /^[A-HJ-KM-NP-Z2-9]{12}$/.test(c); }
+  function newCode(){
+    var a=new Uint8Array(12); (window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256;}}).getRandomValues(a);
+    var s=''; for(var i=0;i<12;i++) s+=ALPHA[a[i]%ALPHA.length]; return s;
+  }
+  function collect(){
+    var keys={}, total=0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(!/^zahim[_-]/.test(k) || SKIP.test(k)) continue;
+        var v=localStorage.getItem(k); if(v==null||v.length>MAX_ONE) continue;
+        if(total+v.length>MAX_ALL) continue;
+        keys[k]=v; total+=v.length;
+      }
+    }catch(e){}
+    return keys;
+  }
+  async function post(path,body){
+    var r=await fetch(api()+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    var j=null; try{ j=await r.json(); }catch(e){}
+    return {status:r.status,body:j};
+  }
+  async function upload(){
+    var c=ls(CODE); if(!c||!/^https:\/\//.test(api())) return false;
+    try{
+      var r=await post('/api/backup',{code:c,data:JSON.stringify({v:1,at:Date.now(),keys:collect()})});
+      if(r.status===200&&r.body&&r.body.ok){ ls(AT,String(Date.now())); return true; }
+    }catch(e){}
+    return false;
+  }
+  function when(){
+    var a=+ls(AT); if(!a) return t().never;
+    try{ return t().last+new Date(a).toLocaleString(L()==='ar'?'ar':'en',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return t().last+new Date(a).toISOString().slice(0,16); }
+  }
+  function st(m){ $('zbStatus').textContent=m||''; }
+  function paint(){
+    var tt=t(), c=ls(CODE);
+    $('zbTitle').textContent=tt.title; $('zbSub').textContent=c?tt.subHave:tt.subNone;
+    $('zbMake').textContent=tt.make; $('zbNow').textContent=tt.now; $('zbCopy').textContent=tt.copy; $('zbStop').textContent=tt.stop;
+    $('zbRLabel').textContent=tt.rlabel; $('zbRestore').textContent=tt.restore; $('zbNote').textContent=tt.note;
+    $('zbHave').hidden=!c; $('zbNone').hidden=!!c;
+    if(c){ $('zbCode').textContent=fmt(c); $('zbLast').textContent=when(); }
+  }
+  var armed=false, lastFocus=null;
+  window.zbOpen=function(){
+    armed=false; paint(); st(''); $('zbInput').value='';
+    lastFocus=document.activeElement;
+    $('zbBack').classList.add('open'); var sh=$('zbSheet'); sh.classList.add('open'); sh.setAttribute('aria-hidden','false');
+  };
+  window.zbClose=function(){
+    $('zbBack').classList.remove('open'); var sh=$('zbSheet'); sh.classList.remove('open'); sh.setAttribute('aria-hidden','true');
+    try{ lastFocus&&lastFocus.focus&&lastFocus.focus(); }catch(e){}
+  };
+  window.zbMake=async function(){
+    ls(CODE,newCode()); paint();
+    var ok=await upload(); st(ok?t().saved:t().offline); $('zbLast').textContent=when();
+  };
+  window.zbSaveNow=async function(){
+    st('…'); var ok=await upload(); st(ok?t().saved:t().offline); $('zbLast').textContent=when();
+  };
+  window.zbCopy=async function(){
+    var c=ls(CODE); if(!c) return;
+    try{ await navigator.clipboard.writeText(fmt(c)); st(t().copied); }
+    catch(e){ try{ var r=document.createRange(); r.selectNodeContents($('zbCode')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); st(t().copied); }catch(_){} }
+  };
+  window.zbStop=async function(){
+    var c=ls(CODE); if(!c) return;
+    try{ if(/^https:\/\//.test(api())) await post('/api/backup/delete',{code:c}); }catch(e){}
+    ls(CODE,null); ls(AT,null); paint(); st(t().stopped);
+  };
+  window.zbRestore=async function(){
+    var c=norm($('zbInput').value);
+    if(!okCode(c)){ st(t().bad); armed=false; $('zbRestore').textContent=t().restore; return; }
+    if(!armed){ armed=true; $('zbRestore').textContent=t().confirm; return; }
+    armed=false; $('zbRestore').textContent=t().restore; st(t().restoring);
+    try{
+      var r=await post('/api/restore',{code:c});
+      if(r.status===404){ st(t().nf); return; }
+      if(!(r.body&&r.body.ok)){ st(t().offline); return; }
+      var d=JSON.parse(r.body.data), keys=(d&&d.keys)||{};
+      Object.keys(keys).forEach(function(k){
+        if(/^zahim[_-]/.test(k) && !SKIP.test(k) && typeof keys[k]==='string') ls(k,keys[k]);
+      });
+      ls(CODE,c); ls(AT,String(Date.now()));
+      st(t().done); setTimeout(function(){ location.reload(); },900);
+    }catch(e){ st(t().offline); }
+  };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('zbSheet')&&$('zbSheet').classList.contains('open')) window.zbClose(); });
+
+  /* نسخٌ آليّ هادئ: بعد إنشاء الكود فقط، ومرّةً كلَّ ١٢ ساعة */
+  var HALF=12*3600e3;
+  function maybe(){ if(!ls(CODE)) return; var a=+ls(AT)||0; if(Date.now()-a<HALF) return; upload(); }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(maybe,9000); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(maybe,2000); });
+})();
+</script>
+
 <script>
 /* ═══ الأوضاع اللونية ═══
    تُطبَّق على المنصة كلها إلا المحراب — فألوانه من ضوء الوقت لا من ذوق.
@@ -21430,6 +21600,8 @@ html[lang="ms"] .home-tagline{font-family:'Tajawal',sans-serif;font-size:13.5px;
     'تعذّر التفعيل': 'Could not enable',
     'لا يتبع اختيار الصوت — له أذانُه وحدَه': 'It has its own call, not the chosen voice',
     'استمع': 'Play',
+    'نسخة تقدّمك': 'Back up your progress',
+    'كودٌ قصير يعيده على أي جهاز': 'A short code restores it on any device',
     'سياسة الخصوصية': 'Privacy policy',
     'ما يُحفظ وكيف تحذفه': 'What is stored and how to delete it',
     'كيف تستخدم زاحِم': 'How to use Zahim',
@@ -21573,6 +21745,8 @@ html[lang="ms"] .home-tagline{font-family:'Tajawal',sans-serif;font-size:13.5px;
     'تعذّر التفعيل': 'Gagal diaktifkan',
     'لا يتبع اختيار الصوت — له أذانُه وحدَه': 'Punya azannya sendiri, bukan suara pilihan',
     'استمع': 'Putar',
+    'نسخة تقدّمك': 'Cadangkan kemajuan Anda',
+    'كودٌ قصير يعيده على أي جهاز': 'Kode singkat memulihkannya di perangkat mana pun',
     'سياسة الخصوصية': 'Kebijakan privasi',
     'ما يُحفظ وكيف تحذفه': 'Apa yang disimpan dan cara menghapusnya',
     'كيف تستخدم زاحِم': 'Cara menggunakan Zahim',
@@ -21716,6 +21890,8 @@ html[lang="ms"] .home-tagline{font-family:'Tajawal',sans-serif;font-size:13.5px;
     'تعذّر التفعيل': 'Gagal diaktifkan',
     'لا يتبع اختيار الصوت — له أذانُه وحدَه': 'Ada azannya sendiri, bukan suara pilihan',
     'استمع': 'Main',
+    'نسخة تقدّمك': 'Sandarkan kemajuan anda',
+    'كودٌ قصير يعيده على أي جهاز': 'Kod ringkas memulihkannya pada mana-mana peranti',
     'سياسة الخصوصية': 'Dasar privasi',
     'ما يُحفظ وكيف تحذفه': 'Apa yang disimpan dan cara memadamkannya',
     'كيف تستخدم زاحِم': 'Cara menggunakan Zahim',
