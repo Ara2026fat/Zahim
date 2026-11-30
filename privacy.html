@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سياسة الخصوصية — زاحِم</title>
+<meta name="description" content="ما الذي يحفظه زاحِم وما الذي لا يحفظه، وكيف تحذف بياناتك.">
+<meta name="theme-color" content="#F4EEE1">
+<link rel="icon" href="icons/app-192.png">
+<style>
+:root{--bg:#F4EEE1;--card:#FBF7EC;--ink:#14304F;--mut:#5E6B7A;--gold:#B8892E;--line:#E4D8BC;--em:#14304F}
+@media (prefers-color-scheme:dark){:root{--bg:#161D19;--card:#1E2822;--ink:#EDE6D3;--mut:#A9B2A8;--gold:#D9B45F;--line:#33403A;--em:#EDE6D3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;line-height:1.9;padding:20px 16px 48px}
+main{max-width:680px;margin:0 auto}
+h1{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:28px;margin:10px 0 4px}
+.lead{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 6px;color:var(--em)}
+p,li{margin:0 0 6px;font-size:15.5px}
+ul{margin:0;padding-inline-start:20px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[lang="en"]{direction:ltr;text-align:left;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs" role="group" aria-label="اللغة / Language">
+  <button type="button" id="bAr" aria-pressed="true">العربية</button>
+  <button type="button" id="bEn" aria-pressed="false">English</button>
+</div>
+
+<div id="ar">
+<h1>سياسة الخصوصية</h1>
+<p class="lead">زاحِم يخدم عبادتك ولا يتتبّعك. هذه الصفحة تقول بوضوح ما يُحفظ وأين.</p>
+
+<section>
+<h2>ما يبقى على جهازك فقط</h2>
+<ul>
+<li>تقدّمك في الأوراد، وإعداداتك، ولغتك، ومدينتك.</li>
+<li>إحداثيات موقعك إن اخترتَ «تحديد موقعي»؛ تُستعمل لحساب المواقيت والقبلة، ولا تُرسل إلى خادم زاحِم.</li>
+</ul>
+</section>
+
+<section>
+<h2>ما يصل إلى خادم زاحِم</h2>
+<ul>
+<li><b>إحصاء مجهول:</b> رقم عشوائي يخصّ تثبيت التطبيق على جهازك، ونسخة التطبيق، وآخر يوم فُتح فيه، والدولة (يعرفها الخادم من اتصال الشبكة). لا اسم ولا بريد ولا موقع دقيق.</li>
+<li><b>الاسم والدولة (اختياريان):</b> إن كتبتَهما في الإعدادات حُفظا على الخادم مرتبطين بالرقم العشوائي نفسه. لا يُطلب بريد ولا كلمة سر. ويمكنك تركهما فارغين.</li>
+<li><b>تنبيهات الصلاة (اختيارية):</b> إن فعّلتها حُفظ عنوان الإشعار الذي يعطيه جهازك للمتصفح، ومواعيد صلواتك للأسبوعين القادمين، ليصلك التنبيه. وإن كنتَ سجّلتَ اسمك ظهر في نص التنبيه.</li>
+</ul>
+<p>لا نبيع بياناتك ولا نشاركها مع أحد، ولا نعرض إعلانات.</p>
+</section>
+
+<section>
+<h2>خدمات خارجية يستعملها التطبيق</h2>
+<ul>
+<li><b>Cloudflare:</b> استضافة الموقع والخادم، وإحصاء زيارات مجمّع.</li>
+<li><b>خطوط Google وشبكة jsDelivr وGitHub:</b> لتحميل الخطوط وصفحات المصحف.</li>
+<li><b>BigDataCloud:</b> عند تحديد موقعك يُرسَل إليها خط العرض والطول لمعرفة اسم المدينة فقط.</li>
+</ul>
+</section>
+
+<section>
+<h2>حذف بياناتك</h2>
+<ul>
+<li>من الإعدادات امسح الاسم والدولة، فيُحذف سجلّهما من الخادم.</li>
+<li>أوقف التنبيهات من الإعدادات، فيُحذف اشتراكها.</li>
+<li>لحذف كل شيء على جهازك: امسح بيانات الموقع من إعدادات المتصفح.</li>
+</ul>
+<p>للاستفسار أو طلب حذف: من الإعدادات ← «تواصل مع مطوري زاحِم».</p>
+</section>
+
+<p class="foot">آخر تحديث: ٢٠٢٦/١١/٣٠ · زاحِم · تصميمُ وتطويرُ عرفات الراجحي</p>
+</div>
+
+<div id="en" lang="en" hidden>
+<h1>Privacy policy</h1>
+<p class="lead">Zahim serves your worship; it does not track you. This page says plainly what is stored and where.</p>
+
+<section>
+<h2>What stays on your device only</h2>
+<ul>
+<li>Your progress, settings, language and city.</li>
+<li>Your coordinates if you choose “Locate me”; they are used for prayer times and qibla and are never sent to Zahim's server.</li>
+</ul>
+</section>
+
+<section>
+<h2>What reaches Zahim's server</h2>
+<ul>
+<li><b>Anonymous usage count:</b> a random ID for this installation, the app version, the last day it was opened, and the country (the server infers it from the network connection). No name, email or precise location.</li>
+<li><b>Name and country (optional):</b> if you enter them in Settings, they are stored against that same random ID. No email or password is ever requested. You may leave them blank.</li>
+<li><b>Prayer alerts (optional):</b> if you turn them on, the push address your device gives the browser and your prayer times for the next two weeks are stored so the alert can reach you. If you registered a name it appears in the alert text.</li>
+</ul>
+<p>We do not sell or share your data, and we show no ads.</p>
+</section>
+
+<section>
+<h2>Third-party services</h2>
+<ul>
+<li><b>Cloudflare:</b> hosting for the site and server, and aggregate visit statistics.</li>
+<li><b>Google Fonts, jsDelivr and GitHub:</b> to load fonts and Quran pages.</li>
+<li><b>BigDataCloud:</b> when you locate yourself, your latitude and longitude are sent to find the city name only.</li>
+</ul>
+</section>
+
+<section>
+<h2>Deleting your data</h2>
+<ul>
+<li>Clear your name and country in Settings; their server record is deleted.</li>
+<li>Turn alerts off in Settings; the subscription is deleted.</li>
+<li>To remove everything on your device, clear the site's data in your browser settings.</li>
+</ul>
+<p>Questions or deletion requests: Settings → “Contact Zahim's developers”.</p>
+</section>
+
+<p class="foot">Last updated: 30 Nov 2026 · Zahim · Designed &amp; developed by Arafat AlRajhi</p>
+</div>
+</main>
+<script>
+(function(){
+  var ar=document.getElementById('ar'),en=document.getElementById('en'),bA=document.getElementById('bAr'),bE=document.getElementById('bEn');
+  function set(l){
+    var isEn=l==='en';
+    ar.hidden=isEn; en.hidden=!isEn;
+    bA.setAttribute('aria-pressed',String(!isEn)); bE.setAttribute('aria-pressed',String(isEn));
+    document.documentElement.lang=isEn?'en':'ar'; document.documentElement.dir=isEn?'ltr':'rtl';
+    document.title=isEn?'Privacy policy — Zahim':'سياسة الخصوصية — زاحِم';
+  }
+  bA.onclick=function(){set('ar')}; bE.onclick=function(){set('en')};
+  if(/^en/i.test(navigator.language||'') ) set('en');
+})();
+</script>
+</body>
+</html>

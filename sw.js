@@ -76,7 +76,7 @@ self.addEventListener('fetch', event => {
         الآن: النسخةُ المحفوظةُ تُعرَض في الحال، وأحدثُ نسخةٍ تُجلَب وتُحفظ
         للفتحة التالية (أوّل فتحٍ بلا ذاكرةٍ يأتي من الشبكة كالمعتاد). */
   if (req.mode === 'navigate') {
-    const isIntro = /\/intro(\.html)?$/.test(url.pathname);
+    const isIntro = /\/(intro|privacy)(\.html)?$/.test(url.pathname);   // صفحاتٌ مستقلّة: لا تُقدَّم لها نسخةُ التطبيق المحفوظة
     event.respondWith((async () => {
       const cache = await caches.open(SHELL);
       if (isIntro) {
