@@ -1,11 +1,12 @@
 {
   "name": "زاحِم — Zahim",
+  "id": "/",
   "short_name": "زاحِم",
   "description": "A calm daily companion for prayer, Quran, hadith and dhikr.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#F7F2E6",
@@ -44,6 +45,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/1-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الشاشة الرئيسية"
+    },
+    {
+      "src": "screenshots/2-tasbih.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "التسبيح"
+    },
+    {
+      "src": "screenshots/3-morning.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "أذكار الصباح"
+    },
+    {
+      "src": "screenshots/4-quran.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "وِرد القرآن"
     }
   ]
 }
