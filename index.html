@@ -20324,7 +20324,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-11-30-fadl';
+  window.ZAHIM_STAMP = 'zahim-2026-11-30-i18n';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -21083,7 +21083,13 @@ body.theme-dark .zx-sw{
         save:'حفظ',clear:'مسح بياناتي',saved:'حُفظ',cleared:'مُسحت بياناتك',offline:'حُفظ على جهازك، وسيصل الخادمَ حين يتوفّر الاتصال'},
     en:{title:'Your name and country',sub:'No email, no password — just a name and a country, both optional.',name:'Name',country:'Country',np:'e.g. Abdullah',cp:'Choose or type',
         note:'Both stay on your device and reach the Zahim server so its maker knows who uses the app and can greet you by name. They are used for nothing else, and you can erase them any time.',
-        save:'Save',clear:'Erase my data',saved:'Saved',cleared:'Your data was erased',offline:'Saved on your device; it will reach the server when you are online'}
+        save:'Save',clear:'Erase my data',saved:'Saved',cleared:'Your data was erased',offline:'Saved on your device; it will reach the server when you are online'},
+    id:{title:'Nama dan negara Anda',sub:'Tanpa surel, tanpa kata sandi — hanya nama dan negara, keduanya opsional.',name:'Nama',country:'Negara',np:'mis. Abdullah',cp:'Pilih atau ketik',
+        note:'Keduanya tersimpan di perangkat Anda dan sampai ke server Zahim agar pembuat aplikasi tahu siapa penggunanya dan dapat menyapa Anda dengan nama. Tidak dipakai untuk hal lain, dan Anda dapat menghapusnya kapan saja.',
+        save:'Simpan',clear:'Hapus data saya',saved:'Tersimpan',cleared:'Data Anda telah dihapus',offline:'Tersimpan di perangkat; akan sampai ke server saat Anda online'},
+    ms:{title:'Nama dan negara anda',sub:'Tanpa e-mel, tanpa kata laluan — hanya nama dan negara, kedua-duanya pilihan.',name:'Nama',country:'Negara',np:'cth. Abdullah',cp:'Pilih atau taip',
+        note:'Kedua-duanya disimpan pada peranti anda dan sampai ke pelayan Zahim supaya pembangun aplikasi tahu siapa pengguna dan boleh menyapa anda dengan nama. Tidak digunakan untuk perkara lain, dan anda boleh memadamnya bila-bila masa.',
+        save:'Simpan',clear:'Padam data saya',saved:'Disimpan',cleared:'Data anda telah dipadam',offline:'Disimpan pada peranti; akan sampai ke pelayan apabila anda dalam talian'}
   };
   function L(){ var l='ar'; try{ l=ZahimI18n.lang(); }catch(e){} return T[l]?l:(l==='ar'?'ar':'en'); }
   function $(i){ return document.getElementById(i); }
@@ -21216,7 +21222,23 @@ body.theme-dark .zx-sw{
       rlabel:'I have a code from another device',restore:'Restore my progress',confirm:'This replaces your current progress — tap to confirm',
       note:'Saved: your progress in adhkar, Quran and tasbih, and your settings. Not saved: your precise location or any data about others.',
       last:'Last saved: ',never:'Not saved yet',saved:'Progress saved',copied:'Code copied',offline:'Could not connect; it will retry later',
-      bad:'Enter the full code (12 characters)',nf:'No backup found for this code',restoring:'Restoring…',done:'Restored',stopped:'Backup deleted'}
+      bad:'Enter the full code (12 characters)',nf:'No backup found for this code',restoring:'Restoring…',done:'Restored',stopped:'Backup deleted'},
+    id:{title:'Cadangkan kemajuan Anda',
+      subNone:'Simpan kemajuan dan pengaturan Anda dengan kode singkat, lalu pulihkan di perangkat mana pun. Tanpa surel, tanpa kata sandi.',
+      subHave:'Kode Anda rahasia: siapa pun yang mengetahuinya dapat memulihkan kemajuan Anda, jadi jangan dibagikan.',
+      make:'Buat kode cadangan',now:'Simpan sekarang',copy:'Salin kode',stop:'Matikan dan hapus cadangan saya',
+      rlabel:'Saya punya kode dari perangkat lain',restore:'Pulihkan kemajuan saya',confirm:'Ini menggantikan kemajuan Anda saat ini — ketuk untuk konfirmasi',
+      note:'Disimpan: kemajuan Anda dalam zikir, Al-Qur\'an dan tasbih, serta pengaturan Anda. Tidak disimpan: lokasi tepat Anda atau data tentang orang lain.',
+      last:'Terakhir disimpan: ',never:'Belum disimpan',saved:'Kemajuan tersimpan',copied:'Kode disalin',offline:'Tidak dapat terhubung; akan dicoba lagi nanti',
+      bad:'Masukkan kode lengkap (12 karakter)',nf:'Tidak ada cadangan untuk kode ini',restoring:'Memulihkan…',done:'Dipulihkan',stopped:'Cadangan dihapus'},
+    ms:{title:'Sandarkan kemajuan anda',
+      subNone:'Simpan kemajuan dan tetapan anda dengan kod pendek, kemudian pulihkan pada mana-mana peranti. Tanpa e-mel, tanpa kata laluan.',
+      subHave:'Kod anda rahsia: sesiapa yang mengetahuinya boleh memulihkan kemajuan anda, jadi jangan dikongsi.',
+      make:'Cipta kod sandaran',now:'Simpan sekarang',copy:'Salin kod',stop:'Matikan dan padam sandaran saya',
+      rlabel:'Saya ada kod daripada peranti lain',restore:'Pulihkan kemajuan saya',confirm:'Ini menggantikan kemajuan semasa anda — ketik untuk mengesahkan',
+      note:'Disimpan: kemajuan anda dalam zikir, Al-Quran dan tasbih, serta tetapan anda. Tidak disimpan: lokasi tepat anda atau data tentang orang lain.',
+      last:'Terakhir disimpan: ',never:'Belum disimpan',saved:'Kemajuan disimpan',copied:'Kod disalin',offline:'Tidak dapat bersambung; akan dicuba semula nanti',
+      bad:'Masukkan kod penuh (12 aksara)',nf:'Tiada sandaran untuk kod ini',restoring:'Memulihkan…',done:'Dipulihkan',stopped:'Sandaran dipadam'}
   };
   function L(){ var l='ar'; try{ l=ZahimI18n.lang(); }catch(e){} return T[l]?l:(l==='ar'?'ar':'en'); }
   function t(){ return T[L()]; }
