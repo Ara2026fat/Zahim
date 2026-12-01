@@ -290,7 +290,7 @@ body.theme-dark{
       فيمحو حشواتِها — ومنه ضياعُ هوامش لوح الإعدادات في الوضعين الداكنين. */
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;font-family:'Samsung Arabic','SamsungOne Arabic','Noto Naskh Arabic','Scheherazade New','Amiri','Traditional Arabic','Tajawal',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.55;}
-body{max-width:480px;margin:0 auto;position:relative;}
+body{max-width:var(--zx-col,480px);margin:0 auto;position:relative;}
 
 /* ===== SCREENS ===== */
 /* ═══ انتقالُ الشاشات ═══
@@ -299,14 +299,14 @@ body{max-width:480px;margin:0 auto;position:relative;}
    تنكمش وتخفت، والداخلةُ تصعد قليلًا وتظهر. أقصرُ وأصدق. */
 /* الشاشةُ تُحدّ بحدّ المتن: على الحاسوب لوحٌ في الوسط لا امتدادٌ عريض */
 .screen{position:fixed;inset:0;overflow-y:auto;background:var(--cream);
-  width:100%;max-width:480px;left:50%;right:auto;transform:translateX(-50%);
+  width:100%;max-width:var(--zx-col,480px);left:50%;right:auto;transform:translateX(-50%);
   box-shadow:0 0 0 1px rgba(122,109,87,.10);
   transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;
   }
 /* طبقةُ التركيب لا تُحجَز إلا للشاشة الظاهرة: ثلاثَ عشرةَ شاشةً كاملةً بـ will-change كانت تُثقل ذاكرةَ الرسوم وتُبطّئ الانتقال */
 .screen:not(.hidden){will-change:transform,opacity;}
 
-body{max-width:480px;margin:0 auto;position:relative;}
+body{max-width:var(--zx-col,480px);margin:0 auto;position:relative;}
 /* التوسيطُ في translateX(-50%) وهذا يستبدله، فتنزاح
    الشاشاتُ المخفيّة عن العمود على الحاسوب. فيُجمعان. */
 .screen.hidden{transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;
@@ -1425,7 +1425,7 @@ body.mode-obsidian{ --home-wash:rgba(224,188,114,.09); }
   padding-bottom:env(safe-area-inset-bottom,0px);
   display:flex;gap:8px;justify-content:center;
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
-  max-width:480px;pointer-events:none;
+  max-width:var(--zx-col,480px);pointer-events:none;
   /* تدرّجٌ يذوب في الأعلى فلا يُقطع الشريطُ الصفحةَ قطعًا حادًّا */
   background:linear-gradient(to top,
     rgba(247,243,236,.96) 46%, rgba(247,243,236,.62) 78%, rgba(247,243,236,0));
@@ -2584,10 +2584,10 @@ body.theme-dark .zq-honest .zq-h1{ color:#E6C784; }
   .ps-back, .ps-sheet, .zx-backdrop, .zx-sheet,
   .mini-toast, .toast, .zx-upd, #zxUpd{
     left:0 !important; right:0 !important;
-    width:100% !important; max-width:480px !important;
+    width:100% !important; max-width:var(--zx-col,480px) !important;
     margin-inline:auto !important;
   }
-  #zxUpd{ max-width:452px !important; }
+  #zxUpd{ max-width:calc(var(--zx-col,480px) - 28px) !important; }
 }
 
 /* ═══ شريطُ التحديث ═══
@@ -2596,7 +2596,7 @@ body.theme-dark .zq-honest .zq-h1{ color:#E6C784; }
   position:fixed;left:50%;bottom:18px;z-index:9000;
   transform:translateX(-50%) translateY(140%);
   display:flex;align-items:center;gap:11px;
-  width:min(calc(100% - 28px), 452px);
+  width:min(calc(100% - 28px), calc(var(--zx-col,480px) - 28px));
   font:inherit;text-align:start;cursor:pointer;
   padding:12px 14px;border-radius:18px;
   border:1px solid rgba(214,169,74,.42);
@@ -7143,6 +7143,10 @@ var ZahimHadithID = {
 };
 </script>
 <style id="zx-fit">
+/* ═══ عرضُ اللوح يتّسع مع الشاشة: جوّال ٤٨٠، تابلت وآيباد ٦٠٠، لابتوب ٦٤٠ ═══ */
+:root{ --zx-col:480px; }
+@media (min-width:700px){ :root{ --zx-col:600px; } }
+@media (min-width:1100px) and (min-height:700px){ :root{ --zx-col:640px; } }
 /* ═══ القرصُ يُقاس بما تبقّى من الشاشة، لا بعرضها وحده ═══
    على الجوّالات العريضة القصيرة (متصفّحٌ بشريطَين مثلًا) كان القرصُ يكبر بالعرض
    فيدفع «ميدان الطاعة» والعبارةَ تحتَه خلفَ الرصيف، ويتمرّر المحتوى تحت الشريط العلوي.
@@ -7151,7 +7155,7 @@ var ZahimHadithID = {
   .compass-wrap{ width:min(94%, 620px, max(190px, calc(100dvh - 410px))) !important; }
 }
 @media (min-height:781px) and (max-height:940px){
-  .compass-wrap{ width:min(94%, 620px, calc(100dvh - 422px)) !important; }
+  .compass-wrap{ width:min(94%, 620px, calc(100dvh - 430px)) !important; }
 }
 @media (max-height:600px) and (max-width:340px){
   .compass-wrap{ width:min(94%, 620px, max(190px, calc(100dvh - 324px))) !important; }
@@ -20340,7 +20344,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-01-fit';
+  window.ZAHIM_STAMP = 'zahim-2026-12-01-wide';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -22483,7 +22487,7 @@ else boot();
 #zaBar{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
   display:none;align-items:center;gap:12px;
-  max-width:480px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  max-width:var(--zx-col,480px);margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(20,48,79,.96),rgba(13,34,50,.98));
   color:#F4EEE0;box-shadow:0 -10px 30px rgba(0,0,0,.22);
 }
@@ -22508,7 +22512,7 @@ else boot();
    عهد معاينةٍ في إطار جوّال. فيُردّ إلى نظام .screen نفسِه. */
 #screen-mihrab{
   position:fixed !important;inset:0 !important;
-  width:100% !important;max-width:480px !important;height:auto !important;
+  width:100% !important;max-width:var(--zx-col,480px) !important;height:auto !important;
   left:50% !important;right:auto !important;
   transform:translateX(-50%) !important;
   border-radius:0;box-shadow:0 0 0 1px rgba(122,109,87,.10);}
