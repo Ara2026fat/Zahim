@@ -7165,6 +7165,20 @@ var ZahimHadithID = {
 }
 </style>
 
+<style id="zx-dhikr-ui">
+/* شاشة الذكر: بطاقةٌ تملأ الشاشة، والعدّادُ تحت الإبهام، والقائمةُ مطويّة حتى تُطلب */
+#dhikr-items-wrap{display:flex;flex-direction:column;}
+#dhikr-items-wrap .dhikr-item{display:flex;flex-direction:column;min-height:calc(100dvh - 380px);}
+#dhikr-items-wrap .di-text{font-size:clamp(21px,5.8vw,28px);line-height:2.05;margin:auto 0;padding-block:6px;}
+@media (max-height:720px){ #dhikr-items-wrap .di-text{font-size:21px;line-height:1.9;} #dhikr-items-wrap .dhikr-item{min-height:0;} }
+#dhikr-items-wrap .di-count-wrap{margin-top:auto;padding-top:12px;}
+.dhikr-position-strip{display:none;}
+.dhikr-position-strip.open{display:grid;}
+.dhikr-list-btn{background:none;border:0;cursor:pointer;font-family:inherit;padding:8px 10px;color:var(--green);font-size:13px;}
+.dsh-all{width:auto;margin:.9rem auto 0;padding:.5rem 1.1rem;font-size:13px;box-shadow:none;background:transparent;}
+@media (min-width:700px){ #dhikr-items-wrap .dhikr-item{min-height:0;} }
+@media (max-height:640px){ #dhikr-items-wrap .dhikr-item{min-height:0;} }
+</style>
 </head>
 <body>
 
@@ -8263,6 +8277,9 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
       <div class="dsp-bar"><div class="dsp-fill" id="dhikr-progress-fill" style="width:0%"></div></div>
       <div class="dsp-text" id="dhikr-progress-text">٠ / ٠</div>
     </div>
+  </div>
+
+  <div id="dhikr-items-wrap"></div>
     <!-- لمن قالها من حفظه: وهو يقود، أو مستلقٍ للنوم، أو في موضعٍ لا يليق
          فيه إخراجُ الهاتف. التطبيقُ يُعين على الذكر ولا يكون شرطًا فيه. -->
     <button type="button" class="dsh-all" id="dhikrAllBtn" onclick="dhikrCompleteAll()">
@@ -8270,9 +8287,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
         stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.6 4.6L19 7"/></svg></span>
       <span class="lbl">أتممتُ الوِرد</span>
     </button>
-  </div>
-
-  <div id="dhikr-items-wrap" style="padding-bottom:40px;"></div>
+  <div style="height:40px"></div>
 
 
 </div>
@@ -17117,6 +17132,8 @@ function openDhikr(key){
   dhikr.scrollTop = 0;
 }
 
+let _dhikrListOpen = false;
+function dhikrToggleList(){ _dhikrListOpen = !_dhikrListOpen; if(currentDhikrKey) renderDhikrItems(currentDhikrKey); if(_dhikrListOpen){ var st=document.querySelector('.dhikr-position-strip'); if(st) st.scrollIntoView({block:'nearest',behavior:'smooth'}); } }
 let _dhikrCurrentIndex = {}; // آخر ذكر مركَّز عليه لكل فئة (صباح/مساء/نوم...)
 
 function getFirstIncompleteDhikrIndex(key){
@@ -17189,7 +17206,7 @@ function renderDhikrItems(key){
   const isDone = state[i].done;
 
   // شريط المواضع — مضغوط، بلا تمرير رأسي، كل ذكر نقطة واحدة قابلة للنقر
-  const stripHTML = '<div class="dhikr-position-strip">' + data.items.map((_, j) => {
+  const stripHTML = '<div class="dhikr-position-strip' + (_dhikrListOpen ? ' open' : '') + '">' + data.items.map((_, j) => {
     const s = state[j];
     const cls = s.done ? 'dp-done' : (j === i ? 'dp-current' : '');
     return '<div class="dp-pill ' + cls + '" onclick="goToDhikrItem(\'' + key + '\',' + j + ')">' + (s.done ? '✓' : arNum(j + 1)) + '</div>';
@@ -17209,7 +17226,6 @@ function renderDhikrItems(key){
   const cardHTML = `
     <div class="dhikr-item${isDone ? ' done' : ''}" id="di-${i}">
       ${isDone ? '<div class="di-done-mark">✅</div>' : ''}
-      <div class="di-num">${_T('الذكر')} ${arNum(i+1)} ${_T('من')} ${arNum(data.items.length)}</div>
       ${(item.qonly && item.quran && zkQuranCached(item.quran)) ? ''
         : `<div class="di-text" data-sacred dir="rtl">${item.text.replace(/\n/g,'<br>')}</div>`}
       ${item.quran ? `<div class="zk-quran ${zkQuranCached(item.quran) ? '' : 'loading'}" id="zk-q-${i}"
@@ -17234,11 +17250,11 @@ function renderDhikrItems(key){
   const navHTML = `
     <div class="dhikr-nav-row">
       <button class="dhikr-nav-btn" onclick="goToDhikrItem('${key}', ${i-1})" ${i<=0?'disabled':''}>‹ السابق</button>
-      <span class="dhikr-nav-label">${arNum(i+1)} / ${arNum(data.items.length)}</span>
+      <button type="button" class="dhikr-nav-label dhikr-list-btn" onclick="dhikrToggleList()" aria-expanded="${_dhikrListOpen}" aria-label="${_T('قائمة الأذكار')}">${arNum(i+1)} / ${arNum(data.items.length)} <span aria-hidden="true">${_dhikrListOpen ? '▴' : '▾'}</span></button>
       <button class="dhikr-nav-btn" onclick="goToDhikrItem('${key}', ${i+1})" ${i>=data.items.length-1?'disabled':''}>التالي ›</button>
     </div>`;
 
-  wrap.innerHTML = stripHTML + cardHTML + navHTML;
+  wrap.innerHTML = cardHTML + navHTML + stripHTML;
 
   if(item.quran && !zkQuranCached(item.quran)){
     zkQuranFetch(item.quran, function(t){
@@ -20364,7 +20380,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-04-hisn';
+  window.ZAHIM_STAMP = 'zahim-2026-12-04-dhikrui';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
