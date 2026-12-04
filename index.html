@@ -20344,7 +20344,7 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-01-wide';
+  window.ZAHIM_STAMP = 'zahim-2026-12-04-land';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -22828,7 +22828,7 @@ body.zr-ashr-on .home-dock{
   padding-left:calc(2px + env(safe-area-inset-left,0px));
   padding-right:calc(2px + env(safe-area-inset-right,0px));
   padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));}
-#screen-mushaf.mus-wide .mus-page{max-width:none;min-height:0;height:auto;justify-content:flex-start;}
+#screen-mushaf.mus-wide .mus-page{max-width:min(100%,640px);margin-inline:auto;min-height:0;height:auto;justify-content:flex-start;}
 #screen-mushaf.mus-wide .mus-page .ln{margin-bottom:.22em;}
 #screen-mushaf.mus-wide .mus-page.framed{max-width:560px;margin-inline:auto;}
 /* الحافّتان تثبتان على جانبي الشاشة ولا تمضيان مع التمرير، وأضيق كي لا تحجبا النصّ */
