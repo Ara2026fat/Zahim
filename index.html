@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- ═══ بوّابةُ أوّل زيارة ═══
      التعريفُ صفحةٌ قائمةٌ بذاتها، فالتحويلُ إليها يقع في أوّل سطرٍ يُقرأ:
      لو أُخّر إلى ما بعد البناء لَلمَح الزائرُ التطبيقَ ثوانيَ ثم انتُزع منه.
@@ -7179,6 +7179,21 @@ var ZahimHadithID = {
 @media (min-width:700px){ #dhikr-items-wrap .dhikr-item{min-height:0;} }
 @media (max-height:640px){ #dhikr-items-wrap .dhikr-item{min-height:0;} }
 </style>
+<style id="zx-adhkar-ui">
+/* شاشةُ الأذكار: ترويسةٌ عاجيّة بعنوانٍ كحليّ — كان الكحليُّ على الكحليّ فلا يُقرأ */
+.adhkar-hero{background:transparent;padding:18px 20px 10px;border-bottom:1px solid rgba(201,150,58,.35);}
+.adhkar-hero::before{display:none;}
+.adhkar-hero-title{color:var(--green);}
+.adhkar-hero-sub{color:var(--muted);}
+.adhkar-hero-note{position:relative;margin-top:10px;font-size:13px;font-weight:700;color:var(--gold-ink,#8A6420);}
+/* شبكةُ أوراد اليوم: كانت تترك العمودَ الأوسطَ فارغًا */
+#adhkar-daily-grid{grid-template-columns:repeat(4,1fr);gap:14px 4px;}
+#adhkar-daily-grid > *:nth-child(n){grid-column:auto;grid-row:auto;}
+body.theme-dark .adhkar-hero-title,body.mode-night .adhkar-hero-title{color:#F3E9D2;}
+body.theme-dark .adhkar-hero-sub,body.mode-night .adhkar-hero-sub{color:rgba(243,233,210,.72);}
+body.theme-dark .tsb-entry-text b,body.mode-night .tsb-entry-text b{color:#F3E9D2;}
+body.theme-dark .adhkar-circle-sub,body.mode-night .adhkar-circle-sub{color:rgba(243,233,210,.55);}
+</style>
 </head>
 <body>
 
@@ -8227,13 +8242,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
   <div class="adhkar-hero">
     <div class="adhkar-hero-title">الأذكار اليومية</div>
     <div class="adhkar-hero-sub">أذكار الصباح والمساء والنوم وبعد الصلاة</div>
-    <div class="battery-wrap" dir="ltr">
-      <div class="battery-body">
-        <div class="battery-fill" id="adhkar-battery-fill" style="width:0%"></div>
-        <div class="battery-pct-text" id="adhkar-total-pct">٠٪</div>
-      </div>
-      <div class="battery-nub"></div>
-    </div>
+    <div class="adhkar-hero-note" id="adhkar-total-pct"></div>
   </div>
 
   <!-- التسبيحُ الحرّ: بابٌ مفتوحٌ بلا وردٍ ولا عدد -->
@@ -14081,15 +14090,6 @@ function renderInsightsProgress(wrap){
       buildGardenScene() +
     '</div>';
 
-  html +=
-    '<div class="ins-streak-card">' +
-      '<div class="ins-streak-num">' + streak + '</div>' +
-      '<div class="ins-streak-body">' +
-        '<div class="ins-streak-label">أيام متتالية</div>' +
-        '<div class="ins-streak-sub">' + (streak > 0 ? 'استمر، كل يوم يُضاف لسابقه' : 'ابدأ اليوم لتبدأ متتاليتك') + '</div>' +
-      '</div>' +
-    '</div>';
-
   // اتجاه الأسبوع
   const dayLetters = ['ح','ن','ث','ر','خ','ج','س'];
   let weekHtml = '';
@@ -14147,7 +14147,7 @@ function renderInsightsReflection(wrap){
 
   html += '<div class="ins-reflect-card">' +
     '<div class="ins-reflect-label">ملاحظاتي الشخصية</div>' +
-    '<textarea class="ins-notes-textarea" placeholder="اكتب ما يجول بخاطرك اليوم…" oninput="saveTodayNote(this.value)">' + getTodayNote() + '</textarea>' +
+    '<textarea class="ins-notes-textarea" placeholder="اكتب ما يجول بخاطرك اليوم…" oninput="saveTodayNote(this.value)">' + String(getTodayNote()||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</textarea>' +
     '<div class="ins-notes-hint">تُحفظ محلياً في جهازك تلقائياً</div>' +
   '</div>';
 
@@ -14541,7 +14541,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 window.onerror = function(msg, src, line, col, err){
-  alert('خطأ عام:\n' + msg + '\nسطر: ' + line + ' عمود: ' + col);
+  /* لا نافذةَ منبثقة في وجه القارئ — الخطأ يُسجَّل للمطوّر في الـconsole */
+  try{ console.error('[zahim]', msg, 'line', line, 'col', col); }catch(e){}
   return false;
 };
 
@@ -14673,7 +14674,7 @@ function openQuranScreen(){
     renderQuranScreen();
   } catch(e) {
     showToast('خطأ في openQuranScreen: ' + e.message);
-    alert('خطأ في openQuranScreen: ' + e.message + '\n' + e.stack);
+    try{ console.error('[zahim] openQuranScreen', e); }catch(_){}
   }
 }
 
@@ -15309,7 +15310,7 @@ function renderQuranScreen(){
     }
   } catch(e) {
     showToast('خطأ في renderQuranScreen: ' + e.message);
-    alert('خطأ في renderQuranScreen: ' + e.message + '\n' + e.stack);
+    try{ console.error('[zahim] renderQuranScreen', e); }catch(_){}
   }
 }
 
@@ -16968,7 +16969,7 @@ function openAdhkarScreen(){
     const home = document.getElementById('screen-home');
     const screen = document.getElementById('screen-adhkar');
     if(!home || !screen){ showToast('خطأ: الشاشة غير موجودة'); return; }
-    zxOnly('screen-quran');
+    zxOnly('screen-adhkar');
     screen.scrollTop = 0;
     renderAdhkarScreen();
   } catch(e) {
@@ -16981,17 +16982,10 @@ function renderAdhkarScreen(){
     const todayKey = getTodayKey();
     const todayData = getDayData(todayKey);
     const doneCnt = DAILY_WIRD.filter(k => todayData[k]).length;
-    const pct = Math.round((doneCnt / DAILY_WIRD.length) * 100);
-
     const pctEl = document.getElementById('adhkar-total-pct');
-    const battEl = document.getElementById('adhkar-battery-fill');
-    if(pctEl) pctEl.textContent = arabicPct(pct);
-    if(battEl){
-      battEl.style.width = arNum(pct) + (typeof ZahimI18n!=='undefined' && ZahimI18n.lang()!=='ar' ? '%' : (typeof ZahimI18n!=='undefined'&&ZahimI18n.lang()!=='ar'?'%':'٪'));
-      let color = 'linear-gradient(90deg,#9A7534,#C9963A)'; // بداية: ذهب داكن هادئ
-      if(pct >= 70) color = 'linear-gradient(90deg,#1B4A73,#2E6E9E)'; // اكتمال: زمردي زاحِم
-      else if(pct >= 30) color = 'linear-gradient(90deg,#C9963A,#E8C070)'; // تقدّم: ذهب زاحِم الكامل
-      battEl.style.background = color;
+    if(pctEl){
+      var _tt = function(x){ try{ return ZahimI18n.t(x); }catch(e){ return x; } };
+      pctEl.textContent = arNum(doneCnt) + ' / ' + arNum(DAILY_WIRD.length) + ' ' + _tt('أوراد اليوم');
     }
 
     buildAdhkarGrid('adhkar-daily-grid', DAILY_WIRD, todayData, todayKey);
@@ -17006,11 +17000,15 @@ function arabicPct(n){
   return String(n).replace(/[0-9]/g, d => map[d]) + (typeof ZahimI18n!=='undefined'&&ZahimI18n.lang()!=='ar'?'%':'٪');
 }
 
+/* ألوانُ الكرات من هويّة الختم وحدها: ذهبٌ للصباح، كحليٌّ للمساء والنوم، وزمرّدٌ لسائرها */
 function adhkarRadial(key){
-  const lg = WIRD_COLORS[key] || 'linear-gradient(145deg,#1A5478,#2E78AE)';
-  const colors = lg.match(/#[0-9A-Fa-f]{3,6}/g) || ['#1A5478','#2E78AE'];
-  const dark = colors[0], light = colors[1] || colors[0];
-  return 'radial-gradient(circle at 32% 30%,' + light + ',' + dark + ')';
+  var P = {
+    morning:['#E3BE6C','#9A7534'],
+    evening:['#3A5C82','#14304F'],
+    night:['#2A3F5C','#0E1D30']
+  };
+  var c = P[key] || ['#3F8F73','#1B4A3A'];
+  return 'radial-gradient(circle at 32% 30%,' + c[0] + ',' + c[1] + ')';
 }
 
 const ADHKAR_ICONS = {
@@ -20381,8 +20379,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-04-v200';
-  window.ZAHIM_VERSION = '2.0.0';
+  window.ZAHIM_STAMP = 'zahim-2026-12-04-v210';
+  window.ZAHIM_VERSION = '2.1.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
