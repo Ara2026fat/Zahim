@@ -20098,7 +20098,8 @@ window.addEventListener('popstate', function(){
       + '<b>' + (RIGHTS[L] || RIGHTS.ar) + '</b>'
       + '<em class="zx-dua"' + (isAr ? ' dir="rtl" lang="ar"' : ' dir="ltr"') + '>'
       +   (DUA[L] || DUA.ar)
-      + '</em>';
+      + '</em>'
+      + '<small class="zx-ver" dir="ltr" style="flex:0 0 100%;text-align:center;opacity:.7;font-size:10px;margin-top:2px">Zahim v' + (window.ZAHIM_VERSION || '') + '</small>';
     d.setAttribute('data-zx-rights','');
     return d;
   }
@@ -20380,7 +20381,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-04-dhikrui';
+  window.ZAHIM_STAMP = 'zahim-2026-12-04-v200';
+  window.ZAHIM_VERSION = '2.0.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
