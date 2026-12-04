@@ -7194,6 +7194,47 @@ body.theme-dark .adhkar-hero-sub,body.mode-night .adhkar-hero-sub{color:rgba(243
 body.theme-dark .tsb-entry-text b,body.mode-night .tsb-entry-text b{color:#F3E9D2;}
 body.theme-dark .adhkar-circle-sub,body.mode-night .adhkar-circle-sub{color:rgba(243,233,210,.55);}
 </style>
+<style id="zx-nav-css">
+/* قطرةُ المِداد: عنصرُ التنقّل الوحيد في الأذكار والإعدادات. الرأسُ المدبّب نحو اليسار = اتجاهُ التقدّم */
+.zn{position:fixed;left:0;bottom:0;z-index:9100;pointer-events:none;}
+.zn[hidden]{display:none;}
+.zn-scrim{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 12% 100%,rgba(8,20,36,.30),rgba(8,20,36,.04));opacity:0;transition:opacity .18s;pointer-events:none;}
+.zn.open .zn-scrim{opacity:1;pointer-events:auto;}
+.zn-drop{pointer-events:auto;position:relative;display:block;width:72px;height:72px;margin:0 0 calc(4px + env(safe-area-inset-bottom,0px)) 6px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;}
+.zn-b{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:50% 0 50% 50%;transform:rotate(-135deg);
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.24),rgba(255,255,255,0) 46%),linear-gradient(160deg,#27507c,#0b2038);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.16),0 10px 18px -6px rgba(5,14,26,.6);
+  transition:transform .16s cubic-bezier(.3,1.4,.5,1);}
+.zn-drop:active .zn-b{transform:rotate(-135deg) scale(.92);}
+.zn-d{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4D58C,#C9963A 60%,#8A6420);box-shadow:0 0 6px rgba(201,150,58,.7);}
+.zn-drop[aria-disabled="true"]{opacity:.5;}
+.zn-drop:focus-visible{outline:2px solid #C9963A;outline-offset:-4px;border-radius:50%;}
+.zn-fan{position:absolute;left:78px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;direction:ltr;}
+.zn-bead{pointer-events:none;opacity:0;transform:translateX(-26px) scale(.5);transition:transform .2s cubic-bezier(.3,1.3,.5,1),opacity .15s;
+  display:flex;flex-direction:column;align-items:center;gap:6px;width:60px;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.zn.open .zn-bead{pointer-events:auto;opacity:1;transform:none;}
+.zn.open .zn-bead:nth-child(2){transition-delay:.03s}.zn.open .zn-bead:nth-child(3){transition-delay:.06s}.zn.open .zn-bead:nth-child(4){transition-delay:.09s}
+.zn-bead i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F6F0E1;
+  background:radial-gradient(120% 120% at 30% 18%,rgba(255,255,255,.24),rgba(255,255,255,0) 46%),linear-gradient(160deg,#27507c,#0b2038);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.4),0 10px 16px -6px rgba(5,14,26,.55);}
+.zn-bead svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.zn-bead span{font:700 11.5px/1.2 Tajawal,'Segoe UI',sans-serif;direction:rtl;white-space:nowrap;background:#0b2038;color:#F6F0E1;padding:3px 9px;border-radius:99px;}
+body.theme-dark .zn-b,body.theme-dark .zn-bead i{background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.9),rgba(255,255,255,0) 55%),linear-gradient(160deg,#F6F0E1,#cdbf9c);color:#0b2038;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -8px 12px rgba(120,95,40,.35),0 10px 18px -6px rgba(0,0,0,.7);}
+body.theme-dark .zn-bead span{background:#F6F0E1;color:#0b2038;}
+@media (prefers-reduced-motion:reduce){.zn-bead,.zn-b,.zn-scrim{transition:none;}}
+/* شاشة الأذكار: القطرةُ تتولّى السابق/التالي/الإتمام، فتُخفى أزرارُها القديمة */
+#screen-dhikr .dhikr-nav-btn,#dhikrAllBtn{display:none !important;}
+#screen-dhikr .dhikr-nav-row{justify-content:center;}
+body.theme-dark #screen-dhikr .dhikr-list-btn{color:#D9CFB6 !important;}
+#screen-dhikr > div[style*="height:40px"]{height:110px !important;}
+/* العدّاد حلقةٌ ذهبيّةٌ رفيعة: تبقى القطرةُ وحدَها الجسمَ ثلاثيَّ الأبعاد في الشاشة */
+.zk-tally{clip-path:none !important;background:transparent !important;border:1.5px solid #b8893a !important;border-radius:50% !important;box-shadow:none !important;width:72px !important;height:72px !important;color:var(--green) !important;overflow:visible !important;}
+.zk-tally::before,.zk-tally::after{display:none !important;}
+.zk-tally:active{transform:scale(.95);filter:none;}
+body.theme-dark .zk-tally{color:#F6F0E1 !important;border-color:#d4a95a !important;}
+</style>
+
 </head>
 <body>
 
@@ -20379,8 +20420,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-04-v210';
-  window.ZAHIM_VERSION = '2.1.0';
+  window.ZAHIM_STAMP = 'zahim-2026-12-04-v220';
+  window.ZAHIM_VERSION = '2.2.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -23621,5 +23662,72 @@ function close(){m.classList.remove('board-open');var t=document.getElementById(
 document.getElementById('stripClose').addEventListener('click',close);
 m.addEventListener('click',function(e){if(m.classList.contains('board-open')&&!e.target.closest('.strip')&&!e.target.closest('.mih-home')&&!e.target.closest('#toggle'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('board-open'))close()});
-})();</script></body>
+})();</script><script id="zx-nav-js">
+/* قطرةُ المِداد — لمسةٌ: التالي · مطوّلةٌ أو سحبٌ للأعلى: بقيّةُ الخيارات */
+(function(){
+  var IC={prev:'<path d="M9 5l7 7-7 7"/>',list:'<path d="M5 7h14M5 12h14M5 17h14"/>',done:'<path d="M5 12.6l4.6 4.6L19 7"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'};
+  var PANES=['read','place','adhan','calc','lang','about'];
+  var root=document.createElement('div');
+  root.className='zn';root.id='znav';root.hidden=true;
+  root.innerHTML='<div class="zn-scrim"></div><div class="zn-fan" role="menu"></div><button type="button" class="zn-drop" aria-haspopup="menu" aria-expanded="false"><i class="zn-b"></i><i class="zn-d"></i></button>';
+  document.body.appendChild(root);
+  var drop=root.querySelector('.zn-drop'),fan=root.querySelector('.zn-fan'),scrim=root.querySelector('.zn-scrim');
+  var cfg=null,timer=0,opened=false,sy=0,down=false;
+  function T(s){try{return (typeof _T==='function')?_T(s):s;}catch(e){return s;}}
+  function buzz(n){try{if(navigator.vibrate)navigator.vibrate(n);}catch(e){}}
+  function open(){
+    if(!cfg||!cfg.items.length)return;
+    fan.innerHTML=cfg.items.map(function(it,i){return '<button type="button" class="zn-bead" role="menuitem" data-i="'+i+'" aria-label="'+T(it.label)+'"><i><svg viewBox="0 0 24 24">'+IC[it.icon]+'</svg></i><span>'+T(it.label)+'</span></button>';}).join('');
+    void fan.offsetWidth;root.classList.add('open');drop.setAttribute('aria-expanded','true');opened=true;buzz(10);
+    var f=fan.querySelector('.zn-bead');
+  }
+  function close(){root.classList.remove('open');drop.setAttribute('aria-expanded','false');opened=false;}
+  fan.addEventListener('click',function(e){var b=e.target.closest('.zn-bead');if(!b||!cfg)return;var it=cfg.items[+b.dataset.i];close();buzz(10);if(it&&it.fn)it.fn();});
+  scrim.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&opened)close();});
+  function next(){if(!cfg)return;if(cfg.nextDisabled){buzz(8);open();return;}buzz(10);cfg.next();}
+  drop.addEventListener('pointerdown',function(e){down=true;sy=e.clientY;clearTimeout(timer);timer=setTimeout(function(){if(down){down=false;open();}},420);try{drop.setPointerCapture(e.pointerId);}catch(_){}});
+  drop.addEventListener('pointermove',function(e){if(down&&sy-e.clientY>22){down=false;clearTimeout(timer);open();}});
+  drop.addEventListener('pointerup',function(){clearTimeout(timer);if(down){down=false;if(opened)close();else next();}});
+  drop.addEventListener('pointercancel',function(){clearTimeout(timer);down=false;});
+  drop.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}
+    else if(e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='ContextMenu'){e.preventDefault();open();}
+  });
+  drop.addEventListener('contextmenu',function(e){e.preventDefault();});
+  function dhikrCfg(){
+    var k=currentDhikrKey,D=DHIKR_DATA[k];if(!D)return null;
+    var i=_dhikrCurrentIndex[k]||0,n=D.items.length;
+    var all=dhikrState[k]&&dhikrState[k].every(function(x){return x.done;});
+    var items=[];
+    if(i>0)items.push({label:'السابق',icon:'prev',fn:function(){goToDhikrItem(k,i-1);}});
+    items.push({label:'القائمة',icon:'list',fn:function(){dhikrToggleList();}});
+    if(!all)items.push({label:'أتممتُ الوِرد',icon:'done',fn:function(){dhikrCompleteAll();}});
+    return {label:'التالي',nextDisabled:i>=n-1,next:function(){goToDhikrItem(k,i+1);},items:items};
+  }
+  function settingsCfg(){
+    var on=document.querySelector('.zx-pane.on');if(!on)return null;
+    var key=on.id.replace('zxPane-',''),i=PANES.indexOf(key);if(i<0)return null;
+    var items=[];
+    if(i>0)items.push({label:'السابق',icon:'prev',fn:function(){zxTile(PANES[i-1]);}});
+    items.push({label:'كلّ الأقسام',icon:'grid',fn:function(){zxBackToGrid();}});
+    return {label:'التالي',nextDisabled:false,next:function(){if(i<PANES.length-1)zxTile(PANES[i+1]);else zxBackToGrid();},items:items};
+  }
+  function sync(){
+    var c=null,sheet=document.getElementById('zxSheet'),dh=document.getElementById('screen-dhikr');
+    if(sheet&&sheet.classList.contains('open'))c=settingsCfg();
+    else if(dh&&!dh.classList.contains('hidden'))c=dhikrCfg();
+    cfg=c;close();
+    root.hidden=!c;
+    if(c){drop.setAttribute('aria-label',T(c.label));if(c.nextDisabled)drop.setAttribute('aria-disabled','true');else drop.removeAttribute('aria-disabled');}
+  }
+  window.ZXNav={sync:sync};
+  var mo=new MutationObserver(function(){sync();});
+  [['screen-dhikr',{attributes:true,attributeFilter:['class']}],['zxSheet',{attributes:true,attributeFilter:['class']}],['zxGrid',{attributes:true,attributeFilter:['hidden']}]].forEach(function(p){var el=document.getElementById(p[0]);if(el)mo.observe(el,p[1]);});
+  var panes=document.querySelector('.zx-panes');if(panes)mo.observe(panes,{attributes:true,subtree:true,attributeFilter:['class']});
+  if(typeof renderDhikrItems==='function'){var _r=renderDhikrItems;renderDhikrItems=function(k){var r=_r.apply(this,arguments);try{sync();}catch(e){}return r;};}
+  sync();
+})();
+</script>
+</body>
 </html>
