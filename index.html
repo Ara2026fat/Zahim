@@ -7232,6 +7232,7 @@ body.theme-dark #screen-dhikr .dhikr-list-btn{color:#D9CFB6 !important;}
 .zk-tally{clip-path:none !important;background:transparent !important;border:1.5px solid #b8893a !important;border-radius:50% !important;box-shadow:none !important;width:72px !important;height:72px !important;color:var(--green) !important;overflow:visible !important;}
 .zk-tally::before,.zk-tally::after{display:none !important;}
 .zk-tally:active{transform:scale(.95);filter:none;}
+#zxFlip .za-pick{aspect-ratio:auto;min-height:60px;}
 body.theme-dark .zk-tally{color:#F6F0E1 !important;border-color:#d4a95a !important;}
 </style>
 
@@ -9199,6 +9200,10 @@ ZahimI18n.load('en', {
   'رواه ابن ماجه': 'Narrated by Ibn Majah',
   'رواه النسائي': 'Narrated by al-Nasa\\u2019i',
   'رواه الحاكم': 'Narrated by al-Hakim',
+  'اتجاه تقليب المصحف': 'Mushaf page-turn direction',
+  'اسحب الصفحةَ جانبًا كالمصحف الورقيّ، أو إلى الأعلى كمن يقرأ متصفّحًا.': 'Swipe the page sideways like a paper Mushaf, or upward as when scrolling.',
+  'جانبًا': 'Sideways',
+  'إلى الأعلى': 'Upward',
   'رواه أحمد': 'Narrated by Ahmad',
   'رواه أبو داود والترمذي': 'Narrated by Abu Dawud and al-Tirmidhi',
   'رواه الترمذي وأبو داود': 'Narrated by al-Tirmidhi and Abu Dawud',
@@ -9606,6 +9611,10 @@ ZahimI18n.load('id', {
   'رواه ابن ماجه': 'Diriwayatkan oleh Ibnu Majah',
   'رواه النسائي': 'Diriwayatkan oleh an-Nasai',
   'رواه الحاكم': 'Diriwayatkan oleh al-Hakim',
+  'اتجاه تقليب المصحف': 'Arah membalik Mushaf',
+  'اسحب الصفحةَ جانبًا كالمصحف الورقيّ، أو إلى الأعلى كمن يقرأ متصفّحًا.': 'Geser halaman ke samping seperti mushaf cetak, atau ke atas seperti menggulir.',
+  'جانبًا': 'Ke samping',
+  'إلى الأعلى': 'Ke atas',
   'رواه أحمد': 'Diriwayatkan oleh Ahmad',
   'رواه أبو داود والترمذي': 'Diriwayatkan oleh Abu Dawud dan at-Tirmizi',
   'رواه الترمذي وأبو داود': 'Diriwayatkan oleh at-Tirmizi dan Abu Dawud',
@@ -9986,6 +9995,10 @@ ZahimI18n.load('ms', {
   'رواه ابن ماجه': 'Diriwayatkan oleh Ibn Majah',
   'رواه النسائي': 'Diriwayatkan oleh al-Nasai',
   'رواه الحاكم': 'Diriwayatkan oleh al-Hakim',
+  'اتجاه تقليب المصحف': 'Arah selak Mushaf',
+  'اسحب الصفحةَ جانبًا كالمصحف الورقيّ، أو إلى الأعلى كمن يقرأ متصفّحًا.': 'Leret halaman ke sisi seperti mushaf kertas, atau ke atas seperti menatal.',
+  'جانبًا': 'Ke sisi',
+  'إلى الأعلى': 'Ke atas',
   'رواه أحمد': 'Diriwayatkan oleh Ahmad',
   'رواه أبو داود والترمذي': 'Diriwayatkan oleh Abu Dawud dan al-Tirmizi',
   'رواه الترمذي وأبو داود': 'Diriwayatkan oleh al-Tirmizi dan Abu Dawud',
@@ -15863,6 +15876,19 @@ function musPaint(j){
      الشبحُ الخارج فوقها. فلا تُرى الورقةُ فارغةً لحظةً واحدة.
    ومنها أخذتُ: القفلَ ضدّ التقليب المتسارع، والإطارين المتداخلين،
    وتنظيفَ will-change، ومنحنيَي الخروج المتسارع والدخول المتباطئ. */
+var MUS_FLIP_KEY = 'zahim_mus_flip';
+function musFlip(){ try{ return localStorage.getItem(MUS_FLIP_KEY) === 'v' ? 'v' : 'h'; }catch(e){ return 'h'; } }
+function musSetFlip(f){
+  try{ localStorage.setItem(MUS_FLIP_KEY, f === 'v' ? 'v' : 'h'); }catch(e){}
+  musPaintFlip();
+}
+function musPaintFlip(){
+  var f = musFlip();
+  document.querySelectorAll('#zxFlip .za-pick').forEach(function(b){
+    var on = b.getAttribute('data-f') === f;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 var _turning = false, _musGhost = null, _musGhostT = null, _musDir = 0, _musVis = -1, _musTurnId = 0;
 
 function musEndTurn(){
@@ -15910,13 +15936,15 @@ function musSlide(){
   var el = document.getElementById('musPage'), g = _musGhost;
   if(!el || !g) return;
   /* إزاحةٌ أقصر: ‎٤٪‎ تكفي للدلالة على الجهة، و‎٦٪‎ كانت تُبطئ الإحساس */
-  var out = _musVis > 0 ? '4%' : '-4%';   /* التالية افتراضًا: تخرج الحاليّة إلى اليسار */
-  var inn = _musVis > 0 ? '-4%' : '4%';
+  var vert = musFlip() === 'v', ax = vert ? 'translateY(' : 'translateX(';
+  /* التقليب إلى الأعلى: التالية تدخل من أسفل والحاليّةُ تخرج إلى الأعلى */
+  var out = vert ? (_musDir > 0 ? '-4%' : '4%') : (_musVis > 0 ? '4%' : '-4%');
+  var inn = vert ? (_musDir > 0 ? '4%' : '-4%') : (_musVis > 0 ? '-4%' : '4%');
   var id  = _musTurnId;
 
   el.style.willChange = 'transform';
   el.style.transition = 'none';
-  el.style.transform  = 'translateX(' + inn + ')';
+  el.style.transform  = ax + inn + ')';
 
   /* إطاران متداخلان: بإطارٍ واحد يدمج المتصفّح التغييرين فلا تظهر حركة */
   requestAnimationFrame(function(){
@@ -15925,10 +15953,10 @@ function musSlide(){
       /* أسرعُ وأخفّ: الحركةُ تُشعِر بالانتقال ولا تُنتظَر.
          الخارجةُ تسبق الداخلةَ قليلًا فلا تتزاحمان في العين. */
       g.style.transition  = 'transform .15s cubic-bezier(.4,0,1,1), opacity .12s ease';
-      g.style.transform   = 'translateX(' + out + ')';
+      g.style.transform   = ax + out + ')';
       g.style.opacity     = '0';
       el.style.transition = 'transform .17s cubic-bezier(.16,1,.3,1)';
-      el.style.transform  = 'translateX(0)';
+      el.style.transform  = ax + '0)';
       setTimeout(function(){
         if(id !== _musTurnId) return;
         el.style.willChange = ''; el.style.transition = ''; el.style.transform = '';
@@ -16229,6 +16257,11 @@ function musToggleBare(){
 }
 
 /* ═══ قلبُ الورقة من الحافّة ═══ */
+/* في العرض العريض قد تتجاوز الورقةُ الشاشةَ فيتولّى التمريرُ العموديّ أمرَها، لا التقليب */
+function musSheetScrolls(){
+  var s = document.getElementById('screen-mushaf');
+  return !!(s && s.scrollHeight > s.clientHeight + 4) || document.documentElement.scrollHeight > window.innerHeight + 4;
+}
 function musTurn(step, vis){
   var h = document.getElementById('musHint');
   if(h) h.classList.remove('show');
@@ -16389,13 +16422,15 @@ function musReleaseAwake(){
   document.addEventListener('touchmove', function(e){
     if(!on || !inSheet || _turning || reduced() || e.touches.length !== 1) return;
     var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    var V = musFlip() === 'v', a = V ? dy : dx, b = V ? dx : dy;
     if(!drag){
-      if(Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.6) drag = true; else return;
+      if(V && musSheetScrolls()) return;
+      if(Math.abs(a) > 14 && Math.abs(a) > Math.abs(b) * 1.6) drag = true; else return;
     }
     var el = document.getElementById('musPage');
     if(!el) return;
     el.style.transition = 'none';
-    el.style.transform = 'translateX(' + Math.max(-36, Math.min(36, dx * 0.35)).toFixed(1) + 'px)';
+    el.style.transform = (V ? 'translateY(' : 'translateX(') + Math.max(-36, Math.min(36, a * 0.35)).toFixed(1) + 'px)';
   }, {passive:true});
   document.addEventListener('touchcancel', function(){
     on = false; if(drag){ drag = false; settleBack(); }
@@ -16405,7 +16440,9 @@ function musReleaseAwake(){
     var wasDrag = drag; drag = false;
     var t = e.changedTouches[0];
     var dx = t.clientX - x0, dy = t.clientY - y0;
-    if(Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6){
+    var V = musFlip() === 'v', a = V ? dy : dx, b = V ? dx : dy;
+    if(V && musSheetScrolls()) a = 0;
+    if(Math.abs(a) < 55 || Math.abs(a) < Math.abs(b) * 1.6){
       if(wasDrag) settleBack();
       /* لمسةٌ ساكنة على الورقة: تبديلُ وضع التلاوة */
       if(Math.abs(dx) < 12 && Math.abs(dy) < 12
@@ -16414,7 +16451,9 @@ function musReleaseAwake(){
       return;
     }
     /* الاتجاهُ كما كان: يمينٌ = التالية. والورقةُ تمضي مع الإصبع */
-    musTurn(dx > 0 ? 1 : -1, dx > 0 ? 1 : -1);
+    /* جانبًا: يمينٌ = التالية. وإلى الأعلى: سحبٌ للأعلى = التالية */
+    if(V) musTurn(dy < 0 ? 1 : -1, dy < 0 ? 1 : -1);
+    else musTurn(dx > 0 ? 1 : -1, dx > 0 ? 1 : -1);
     if(!_turning) settleBack();   /* مُنعت (حدُّ الوِرد) فتعود الورقةُ إلى مكانها */
   }, {passive:true});
 })();
@@ -18160,6 +18199,12 @@ function showToast(msg){
     <p class="zx-hint">النهاريُّ عاجيٌّ دافئ، والليليُّ أخضرُ عميقٌ يقلّ فيه الوهجُ قبل النوم.</p>
     <div class="zx-modes" id="zxModes">
     </div>
+    <div class="zx-group-head" style="margin-top:16px">اتجاه تقليب المصحف</div>
+    <p class="zx-hint">اسحب الصفحةَ جانبًا كالمصحف الورقيّ، أو إلى الأعلى كمن يقرأ متصفّحًا.</p>
+    <div class="za-picks" id="zxFlip">
+      <button type="button" class="za-pick" data-f="h" onclick="musSetFlip('h')" aria-pressed="true"><b>جانبًا</b></button>
+      <button type="button" class="za-pick" data-f="v" onclick="musSetFlip('v')" aria-pressed="false"><b>إلى الأعلى</b></button>
+    </div>
   </div>
   </section>
 
@@ -18411,6 +18456,7 @@ function setTextLevel(lvl){
 
 /* ═══ اللوح ═══ زرُّ الرجوع في أندرويد يغلقه، ولا يخرج من التطبيق */
 function zxPaintSettings(){
+  try{ musPaintFlip(); }catch(e){}
   try{ zxPaintWho(); }catch(e){}
   try{ zxPaintModes(); }catch(e){}
   var _t = document.getElementById('zxTheme');
@@ -20420,8 +20466,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-04-v220';
-  window.ZAHIM_VERSION = '2.2.0';
+  window.ZAHIM_STAMP = 'zahim-2026-12-07-v230';
+  window.ZAHIM_VERSION = '2.3.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
