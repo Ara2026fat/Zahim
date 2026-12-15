@@ -9185,6 +9185,7 @@ ZahimI18n.load('en', {
   'تسبيحٌ حرّ': 'Free tasbih',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Glorify, praise, magnify and seek forgiveness — with no count required',
   'تسبيح': 'Tasbih',
+  'تسبيح بحمده': 'Tasbih with praise',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -9596,6 +9597,7 @@ ZahimI18n.load('id', {
   'تسبيحٌ حرّ': 'Tasbih bebas',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Bertasbih, bertahmid, bertakbir dan beristigfar — tanpa jumlah yang dituntut',
   'تسبيح': 'Tasbih',
+  'تسبيح بحمده': 'Tasbih dengan pujian',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -9980,6 +9982,7 @@ ZahimI18n.load('ms', {
   'تسبيحٌ حرّ': 'Tasbih bebas',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Bertasbih, bertahmid, bertakbir dan beristighfar — tanpa bilangan yang dituntut',
   'تسبيح': 'Tasbih',
+  'تسبيح بحمده': 'Tasbih dengan pujian',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -16467,7 +16470,12 @@ function musReleaseAwake(){
   document.addEventListener('wheel', function(e){
     if(!open() || musFlip() !== 'v' || _turning || typing(e.target) || e.ctrlKey) return;
     if(!(e.target.closest && e.target.closest('#musSheet'))) return;
-    if(musSheetScrolls()) return;
+    var sh = document.getElementById('musSheet');
+    if(sh && sh.scrollHeight > sh.clientHeight + 4){
+      /* الورقةُ نفسُها تتمرّر (نافذةٌ قصيرة): يتمرّر المحتوى حتى طرفه، ثم يُقلَّب */
+      var atEnd = sh.scrollTop + sh.clientHeight >= sh.scrollHeight - 2, atTop = sh.scrollTop <= 1;
+      if((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
+    }
     var now = Date.now();
     if(now - last < 420) { e.preventDefault(); return; }
     acc += e.deltaY;
@@ -17391,6 +17399,7 @@ function zkTally(key, idx){
 /* ═══ التسبيحُ الحرّ ═══ */
 var TSB_WORDS = [
   { id:'sub', label:'تسبيح',  word:'سُبْحَانَ اللَّهِ' },
+  { id:'sbh', label:'تسبيح بحمده', word:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ' },
   { id:'hmd', label:'تحميد',  word:'الْحَمْدُ لِلَّهِ' },
   { id:'kbr', label:'تكبير',  word:'اللَّهُ أَكْبَرُ' },
   { id:'hll', label:'تهليل',  word:'لَا إِلَهَ إِلَّا اللَّهُ' },
@@ -20495,8 +20504,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-07-v231';
-  window.ZAHIM_VERSION = '2.3.1';
+  window.ZAHIM_STAMP = 'zahim-2026-12-15-v232';
+  window.ZAHIM_VERSION = '2.3.2';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
