@@ -16996,16 +16996,31 @@ function closeMushaf(){
 /* التكبيرُ بإصبعين يُطلق resize أيضًا — فكان القياسُ يُعاد
    فتصغر الصفحةُ تحت الإصبع. الآن لا يُعاد إلا إن تغيّر عرضُ الشاشة فعلًا. */
 var _musW = 0;
-addEventListener('resize', function(){
+/* التدوير: المتصفّحاتُ تُطلق resize بقياسٍ قديمٍ أحيانًا (فكان المصحف يبقى على هيئة الوضع العموديّ
+   بعد أوّل تدوير). فنعيد الفحصَ بعد استقرار القياس، ونفرضُ إعادةَ القياس متى اختلفت هيئةُ الورقة
+   (عريضة/عاديّة) عمّا يقتضيه المقاسُ الحاليّ. */
+function musRefit(force){
   var s = document.getElementById('screen-mushaf');
   if(!s || s.classList.contains('hidden')) return;
   var w = window.innerWidth, hh = window.innerHeight;
-  /* الارتفاعُ يعني شيئًا على الحاسوب (تكبير النافذة)، ولا يُعاد القياسُ لشريط المتصفّح (<80px) */
-  if(w === _musW && Math.abs(hh - (window._musH || hh)) < 80) return;
+  var mismatch = s.classList.contains('mus-wide') !== musIsWide();
+  if(!force && !mismatch && w === _musW && Math.abs(hh - (window._musH || hh)) < 80) return;
   window._musH = hh;
   _musW = w;
   musFit();
+}
+addEventListener('resize', function(){ musRefit(false); });
+addEventListener('orientationchange', function(){
+  [60, 250, 600].forEach(function(t){ setTimeout(function(){ musRefit(false); }, t); });
 });
+try{
+  if(window.matchMedia){
+    var _mq = matchMedia('(orientation: landscape)');
+    var _mqf = function(){ [60, 250, 600].forEach(function(t){ setTimeout(function(){ musRefit(false); }, t); }); };
+    if(_mq.addEventListener) _mq.addEventListener('change', _mqf); else if(_mq.addListener) _mq.addListener(_mqf);
+  }
+  if(window.visualViewport) visualViewport.addEventListener('resize', function(){ musRefit(false); });
+}catch(e){}
 
 document.addEventListener('click', function(e){
   var s = document.getElementById('screen-mushaf');
@@ -20504,8 +20519,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-15-v233';
-  window.ZAHIM_VERSION = '2.3.3';
+  window.ZAHIM_STAMP = 'zahim-2026-12-15-v234';
+  window.ZAHIM_VERSION = '2.3.4';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
