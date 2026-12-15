@@ -7168,7 +7168,7 @@ var ZahimHadithID = {
 <style id="zx-dhikr-ui">
 /* شاشة الذكر: بطاقةٌ تملأ الشاشة، والعدّادُ تحت الإبهام، والقائمةُ مطويّة حتى تُطلب */
 #dhikr-items-wrap{display:flex;flex-direction:column;}
-#dhikr-items-wrap .dhikr-item{display:flex;flex-direction:column;min-height:calc(100dvh - 380px);}
+#dhikr-items-wrap .dhikr-item{display:flex;flex-direction:column;min-height:calc(100dvh - 440px);}
 #dhikr-items-wrap .di-text{font-size:clamp(21px,5.8vw,28px);line-height:2.05;margin:auto 0;padding-block:6px;}
 @media (max-height:720px){ #dhikr-items-wrap .di-text{font-size:21px;line-height:1.9;} #dhikr-items-wrap .dhikr-item{min-height:0;} }
 #dhikr-items-wrap .di-count-wrap{margin-top:auto;padding-top:12px;}
@@ -7224,7 +7224,7 @@ body.theme-dark .zn-b,body.theme-dark .zn-bead i{background:radial-gradient(120%
 body.theme-dark .zn-bead span{background:#F6F0E1;color:#0b2038;}
 @media (prefers-reduced-motion:reduce){.zn-bead,.zn-b,.zn-scrim{transition:none;}}
 /* شاشة الأذكار: القطرةُ تتولّى السابق/التالي/الإتمام، فتُخفى أزرارُها القديمة */
-#screen-dhikr .dhikr-nav-btn,#dhikrAllBtn{display:none !important;}
+#screen-dhikr .dhikr-nav-btn{display:none !important;}
 #screen-dhikr .dhikr-nav-row{justify-content:center;}
 body.theme-dark #screen-dhikr .dhikr-list-btn{color:#D9CFB6 !important;}
 #screen-dhikr > div[style*="height:40px"]{height:110px !important;}
@@ -8330,7 +8330,6 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
     </div>
   </div>
 
-  <div id="dhikr-items-wrap"></div>
     <!-- لمن قالها من حفظه: وهو يقود، أو مستلقٍ للنوم، أو في موضعٍ لا يليق
          فيه إخراجُ الهاتف. التطبيقُ يُعين على الذكر ولا يكون شرطًا فيه. -->
     <button type="button" class="dsh-all" id="dhikrAllBtn" onclick="dhikrCompleteAll()">
@@ -8338,6 +8337,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
         stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.6 4.6L19 7"/></svg></span>
       <span class="lbl">أتممتُ الوِرد</span>
     </button>
+  <div id="dhikr-items-wrap"></div>
   <div style="height:40px"></div>
 
 
@@ -20519,8 +20519,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-15-v234';
-  window.ZAHIM_VERSION = '2.3.4';
+  window.ZAHIM_STAMP = 'zahim-2026-12-15-v240';
+  window.ZAHIM_VERSION = '2.4.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -23801,7 +23801,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
     var items=[];
     if(i>0)items.push({label:'السابق',icon:'prev',fn:function(){goToDhikrItem(k,i-1);}});
     items.push({label:'القائمة',icon:'list',fn:function(){dhikrToggleList();}});
-    if(!all)items.push({label:'أتممتُ الوِرد',icon:'done',fn:function(){dhikrCompleteAll();}});
     return {label:'التالي',nextDisabled:i>=n-1,next:function(){goToDhikrItem(k,i+1);},items:items};
   }
   function settingsCfg(){
