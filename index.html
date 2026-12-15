@@ -9185,7 +9185,7 @@ ZahimI18n.load('en', {
   'تسبيحٌ حرّ': 'Free tasbih',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Glorify, praise, magnify and seek forgiveness — with no count required',
   'تسبيح': 'Tasbih',
-  'تسبيح بحمده': 'Tasbih with praise',
+  'سبحان الله وبحمده': 'Subhan Allah wa bihamdih',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -9597,7 +9597,7 @@ ZahimI18n.load('id', {
   'تسبيحٌ حرّ': 'Tasbih bebas',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Bertasbih, bertahmid, bertakbir dan beristigfar — tanpa jumlah yang dituntut',
   'تسبيح': 'Tasbih',
-  'تسبيح بحمده': 'Tasbih dengan pujian',
+  'سبحان الله وبحمده': 'Subhanallah wa bihamdih',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -9982,7 +9982,7 @@ ZahimI18n.load('ms', {
   'تسبيحٌ حرّ': 'Tasbih bebas',
   'سبِّح واحمد وكبِّر واستغفر — بلا عددٍ مطلوب': 'Bertasbih, bertahmid, bertakbir dan beristighfar — tanpa bilangan yang dituntut',
   'تسبيح': 'Tasbih',
-  'تسبيح بحمده': 'Tasbih dengan pujian',
+  'سبحان الله وبحمده': 'Subhanallah wa bihamdih',
   'تحميد': 'Tahmid',
   'تكبير': 'Takbir',
   'تهليل': 'Tahlil',
@@ -17399,7 +17399,7 @@ function zkTally(key, idx){
 /* ═══ التسبيحُ الحرّ ═══ */
 var TSB_WORDS = [
   { id:'sub', label:'تسبيح',  word:'سُبْحَانَ اللَّهِ' },
-  { id:'sbh', label:'تسبيح بحمده', word:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ' },
+  { id:'sbh', label:'سبحان الله وبحمده', word:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ' },
   { id:'hmd', label:'تحميد',  word:'الْحَمْدُ لِلَّهِ' },
   { id:'kbr', label:'تكبير',  word:'اللَّهُ أَكْبَرُ' },
   { id:'hll', label:'تهليل',  word:'لَا إِلَهَ إِلَّا اللَّهُ' },
@@ -20504,8 +20504,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-15-v232';
-  window.ZAHIM_VERSION = '2.3.2';
+  window.ZAHIM_STAMP = 'zahim-2026-12-15-v233';
+  window.ZAHIM_VERSION = '2.3.3';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
