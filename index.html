@@ -18945,7 +18945,7 @@ function zcDrawInk(opts, S, wrap, fitText, seal){
     var file = new File([blob], 'zahim.png', { type:'image/png' });
     var plain = (opts.body || '') + (opts.source ? '\n\n— ' + opts.source : '') + '\n\nزاحِم';
     if (navigator.canShare && navigator.canShare({ files:[file] })){
-      try{ await navigator.share({ files:[file], text: plain }); return 'shared'; }catch(e){ return 'cancelled'; }
+      try{ await navigator.share({ files:[file] }); return 'shared'; }catch(e){ return 'cancelled'; }
     }
     if (navigator.share){ try{ await navigator.share({ text: plain }); return 'text'; }catch(e){ return 'cancelled'; } }
     var url = URL.createObjectURL(blob);
@@ -20630,8 +20630,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-17-v250';
-  window.ZAHIM_VERSION = '2.5.0';
+  window.ZAHIM_STAMP = 'zahim-2026-12-17-v251';
+  window.ZAHIM_VERSION = '2.5.1';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
