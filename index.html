@@ -18762,8 +18762,105 @@ window.addEventListener('popstate', function(){
   var AR = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
   function toAr(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[d]; }); }
 
+  /* ═ بطاقة «حِبرٌ ونور» المربّعة (حديث/ذكر/دعاء) ═ */
+
+/* الشعار: صورةُ الأيقونة كحليّةٌ على أبيض — تُحوَّل إلى قناعٍ من العتمة ثم تُلوَّن بذهبٍ فاتح لتظهر على الحبر */
+function zcSealMask(img, size){
+  var c=document.createElement('canvas'); c.width=c.height=size; var x=c.getContext('2d');
+  x.drawImage(img,0,0,size,size);
+  var im=x.getImageData(0,0,size,size), d=im.data;
+  for(var i=0;i<d.length;i+=4){
+    var lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11), a=d[i+3]/255;
+    var op=Math.max(0,Math.min(1,(255-lum)/190))*a;
+    d[i]=240; d[i+1]=207; d[i+2]=134; d[i+3]=Math.round(op*255);
+  }
+  x.putImageData(im,0,0); return c;
+}
+/* «حِبرٌ ونور»: ورقةٌ عاجيّة، وفيضُ حبرٍ كحليّ يرتفع من الزاوية، ونقطةُ نورٍ ذهبيّة عند حدّ الحبر.
+   بطاقةٌ مربّعة. لا ختم ولا محراب ولا صور: خطوطٌ وألوانُ زاحِم فقط. */
+function zcDrawInk(opts, S, wrap, fitText, seal){
+  var IVORY='#F6F0E1', IVORY_D='#EBE2CB', NAVY='#12304f', NAVY0='#07182B', GOLD='#C9963A', GOLD_L='#F0CF86', GOLD_D='#8A6428', INK_TXT='#061526';
+  var c=document.createElement('canvas'); c.width=S; c.height=S;
+  var ctx=c.getContext('2d'); ctx.direction='rtl'; ctx.textAlign='center';
+  /* الورق */
+  var pg=ctx.createLinearGradient(0,0,S,S); pg.addColorStop(0,'#FBF7EC'); pg.addColorStop(1,IVORY_D);
+  ctx.fillStyle=pg; ctx.fillRect(0,0,S,S);
+  /* حبرٌ: كراتٌ تُدمَج بالتغبيش ثم العتبة فتنشأ حوافٌّ عضويّة */
+  var m=document.createElement('canvas'); m.width=S; m.height=S; var mx=m.getContext('2d');
+  mx.filter='blur(30px)'; mx.fillStyle='#000';
+  var blobs=[[110,S-250,300],[330,S-120,290],[560,S-110,300],[790,S-120,300],[1010,S-150,300],
+             [-10,S-440,150],[150,S-400,130],[420,S-340,70],[700,S-352,66],[930,S-372,84],
+             [530,S-446,22],[880,S-462,18],[260,S-500,14]];
+  mx.fillRect(-60,S-260,S+120,400);
+  blobs.forEach(function(b){ mx.beginPath(); mx.arc(b[0],b[1],b[2],0,7); mx.fill(); });
+  var im=mx.getImageData(0,0,S,S), d=im.data;
+  for(var i=3;i<d.length;i+=4){ d[i]=d[i]>118?255:0; d[i-3]=d[i-2]=d[i-1]=0; }
+  for(var r2=S-10;r2<S;r2++) for(var c2=0;c2<S;c2++) d[(r2*S+c2)*4+3]=255;
+  mx.putImageData(im,0,0);
+  /* تلوينُ الحبر بتدرّجٍ كحليّ */
+  var ink=document.createElement('canvas'); ink.width=S; ink.height=S; var ix=ink.getContext('2d');
+  ix.drawImage(m,0,0); ix.globalCompositeOperation='source-in';
+  var ig=ix.createLinearGradient(0,S-420,S*0.8,S); ig.addColorStop(0,'#1b4468'); ig.addColorStop(.5,NAVY); ig.addColorStop(1,NAVY0);
+  ix.fillStyle=ig; ix.fillRect(0,0,S,S);
+  ctx.save(); ctx.shadowColor='rgba(7,24,43,.35)'; ctx.shadowBlur=26; ctx.shadowOffsetY=-6; ctx.drawImage(ink,0,0); ctx.restore();
+  ctx.drawImage(ink,0,0);
+  /* حدٌّ ذهبيٌّ رفيع على حافّة الحبر: نُظهر الحافّة بفرق الأقنعة */
+  var rim=document.createElement('canvas'); rim.width=S; rim.height=S; var rx=rim.getContext('2d');
+  rx.drawImage(m,0,0); rx.globalCompositeOperation='destination-out'; rx.drawImage(m,0,-3);   /* أعلى الحافّة فقط */
+  rx.clearRect(0,S-14,S,14); rx.globalCompositeOperation='source-in'; rx.fillStyle=GOLD_L; rx.globalAlpha=.9; rx.fillRect(0,0,S,S);
+  ctx.globalAlpha=.7; ctx.drawImage(rim,0,0); ctx.globalAlpha=1;
+  /* إطارٌ ذهبيٌّ رفيع يحيط البطاقة */
+  ctx.strokeStyle='rgba(201,150,58,.55)'; ctx.lineWidth=2; ctx.strokeRect(34,34,S-68,S-68);
+  ctx.strokeStyle='rgba(201,150,58,.25)'; ctx.lineWidth=1; ctx.strokeRect(46,46,S-92,S-92);
+  /* نقطةُ النور على حدّ الحبر والورق */
+  var dx=S-150, dy=S-455;
+  var dg=ctx.createRadialGradient(dx,dy,1,dx,dy,40); dg.addColorStop(0,'#FFF3CF'); dg.addColorStop(.35,GOLD_L); dg.addColorStop(1,'rgba(201,150,58,0)');
+  ctx.fillStyle=dg; ctx.beginPath(); ctx.arc(dx,dy,40,0,7); ctx.fill();
+  ctx.fillStyle='#FFE9B0'; ctx.beginPath(); ctx.arc(dx,dy,8,0,7); ctx.fill();
+  /* النوع */
+  ctx.fillStyle='#6E4C14'; ctx.font='700 32px Tajawal, sans-serif'; ctx.fillText(opts.kind||'', S/2, 128);
+  ctx.strokeStyle='rgba(138,100,40,.5)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(S/2-46,152); ctx.lineTo(S/2+46,152); ctx.stroke();
+  /* المتن على الورق */
+  var top=190, bottom=S-545, maxW=S-250;
+  var fit=null;
+  for(var fs=64; fs>=28; fs-=2){
+    ctx.font='700 '+fs+'px Amiri, serif';
+    var ls=wrap(ctx, opts.body||'', maxW), lh=fs*1.8;
+    if(ls.length*lh<=bottom-top || fs===28){ fit={lines:ls, lh:lh}; break; }
+  }
+  ctx.fillStyle='#061526';
+  var sy=top+(bottom-top-fit.lines.length*fit.lh)/2+fit.lh*.72;
+  for(var j=0;j<fit.lines.length;j++) ctx.fillText(fit.lines[j], S/2, sy+j*fit.lh);
+  /* التخريج على الحبر — واضحٌ دائمًا */
+  if(opts.source){
+    ctx.fillStyle='#FBF6E8'; ctx.font='700 25px Tajawal, sans-serif';
+    var sl=wrap(ctx, opts.source, S-330);
+    for(var k=0;k<Math.min(sl.length,3);k++) ctx.fillText(sl[k], S/2, S-268+k*33);
+  }
+  /* التوقيع: الشعارُ عن اليمين (بدايةُ القراءة) ثم الاسمُ والرابط */
+  var sz=150;
+  if(seal){ ctx.globalAlpha=.95; ctx.drawImage(seal, S/2+34, S-118-sz/2, sz, sz); ctx.globalAlpha=1; }
+  var wg=ctx.createLinearGradient(S/2-170,0,S/2+10,0); wg.addColorStop(0,GOLD); wg.addColorStop(.5,GOLD_L); wg.addColorStop(1,GOLD);
+  ctx.fillStyle=wg; ctx.font='700 56px Amiri, serif'; ctx.fillText('زاحِم', S/2-80, S-108);
+  ctx.fillStyle='rgba(246,240,225,.8)'; ctx.font='700 21px Tajawal, sans-serif'; ctx.direction='ltr'; ctx.fillText('zahim.app', S/2-80, S-52); ctx.direction='rtl';
+  return c;
+}
+
+  var _seal=null;
+  function loadSeal(){
+    if(_seal) return _seal;
+    _seal=new Promise(function(res){
+      var im=new Image();
+      im.onload=function(){ try{ res(zcSealMask(im,300)); }catch(e){ res(null); } };
+      im.onerror=function(){ res(null); };
+      im.src='icons/icon-512.png';
+    });
+    return _seal;
+  }
+
   /* opts: { kind:'حديث شريف'|'ذكر'|'دعاء'|'مواقيت', body, source, meta, rows } */
-  function draw(opts){
+  function draw(opts, seal){
+    if(!(opts.rows && opts.rows.length)) return zcDrawInk(opts, 1080, wrap, fitText, seal||null);
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     ctx.direction = 'rtl'; ctx.textAlign = 'center';
@@ -18836,8 +18933,14 @@ window.addEventListener('popstate', function(){
   }
 
   async function share(opts){
-    try{ if (document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
-    var canvas = draw(opts);
+    try{
+      if (document.fonts && document.fonts.load){
+        await Promise.all([document.fonts.load('700 40px Amiri','الحمد'), document.fonts.load('700 24px Tajawal','حديث')]);
+      }
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    }catch(e){}
+    var seal = (opts.rows && opts.rows.length) ? null : await loadSeal();
+    var canvas = draw(opts, seal);
     var blob = await toBlob(canvas);
     var file = new File([blob], 'zahim.png', { type:'image/png' });
     var plain = (opts.body || '') + (opts.source ? '\n\n— ' + opts.source : '') + '\n\nزاحِم';
@@ -18851,7 +18954,7 @@ window.addEventListener('popstate', function(){
     return 'downloaded';
   }
 
-  global.ZahimCard = { draw:draw, share:share, toBlob:toBlob, W:W, H:H, toAr:toAr };
+  global.ZahimCard = { draw:draw, loadSeal:loadSeal, share:share, toBlob:toBlob, W:W, H:H, toAr:toAr };
 
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -20527,8 +20630,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-17-v241';
-  window.ZAHIM_VERSION = '2.4.1';
+  window.ZAHIM_STAMP = 'zahim-2026-12-17-v250';
+  window.ZAHIM_VERSION = '2.5.0';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
