@@ -20218,11 +20218,19 @@ window.addEventListener('popstate', function(){
     // لكل لغةٍ صيغتُها — «All rights reserved» لا تُفهم عند الجميع
     var L = 'ar';
     try{ L = ZahimI18n.lang(); }catch(e){}
+    /* المظلّة: «شهب السحاب للوسائل التعليمية» — الحقوقُ لها، وزاحِم وغيرُه تحتها.
+       العام ميلاديٌّ يُحسب من ساعة الجهاز (لا يقلّ عن ٢٠٢٦)، والهجريُّ من تقويم أمّ القرى، فيتجدّدان وحدَهما. */
+    var _y = Math.max(2026, new Date().getFullYear()), _h = '';
+    try{
+      var hy = parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {year:'numeric'}).format(new Date()).replace(/\D/g,''), 10);
+      if(hy > 1400 && hy < 1700) _h = String(hy);
+    }catch(e){}
+    var _ad = function(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(d); }); };
     var RIGHTS = {
-      ar: 'جميع الحقوق محفوظة © زاحِم · ٢٠٢٦م / ١٤٤٨هـ',
-      en: 'All rights reserved © Zahim · 2026 / 1448',
-      id: 'Hak cipta dilindungi © Zahim · 2026 / 1448',
-      ms: 'Hak cipta terpelihara © Zahim · 2026 / 1448'
+      ar: 'جميع الحقوق محفوظة © شهب السحاب للوسائل التعليمية · ' + _ad(_y) + 'م' + (_h ? ' / ' + _ad(_h) + 'هـ' : ''),
+      en: 'All rights reserved © Shohb Alsahab Educational Resources · ' + _y + (_h ? ' / ' + _h : ''),
+      id: 'Hak cipta dilindungi © Shohb Alsahab Educational Resources · ' + _y + (_h ? ' / ' + _h : ''),
+      ms: 'Hak cipta terpelihara © Shohb Alsahab Educational Resources · ' + _y + (_h ? ' / ' + _h : '')
     };
     /* الدعاءُ يتحوّل مع اللغة — وقد كان يبقى عربيًّا فلا يُدرَك */
     var DUA = {
@@ -20519,8 +20527,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-15-v240';
-  window.ZAHIM_VERSION = '2.4.0';
+  window.ZAHIM_STAMP = 'zahim-2026-12-17-v241';
+  window.ZAHIM_VERSION = '2.4.1';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
