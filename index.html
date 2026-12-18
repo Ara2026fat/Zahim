@@ -20743,7 +20743,7 @@ window.addEventListener('popstate', function(){
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
   window.ZAHIM_STAMP = 'zahim-2026-12-17-v251';
-  window.ZAHIM_VERSION = '2.5.3';
+  window.ZAHIM_VERSION = '2.5.4';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -23229,10 +23229,10 @@ body.zr-ashr-on .home-dock{
   padding-left:calc(2px + env(safe-area-inset-left,0px));
   padding-right:calc(2px + env(safe-area-inset-right,0px));
   padding-bottom:0;padding-top:calc(2px + env(safe-area-inset-top,0px));}
-/* كمصحفٍ بعرض الشاشة: لا بطاقة ولا إطار، والخطُّ يملأ العرض، ويطلّ طرفُ السطر التالي أسفل الجزء */
-#screen-mushaf.mus-wide .mus-page:not(.framed){max-width:none;width:100%;border:0;border-radius:0;
-  box-shadow:none;padding:0 8px;}
-#screen-mushaf.mus-wide .mus-page:not(.framed) .mus-frame{display:none;}
+/* كمصحفٍ بعرض الشاشة: والخطُّ يملأ العرض، ويطلّ طرفُ السطر التالي أسفل الجزء */
+/* الإطارُ باقٍ: الجانبان يمتدّان مع الأجزاء، والأعلى يظهر في الجزء الأول، والأسفلُ في الأخير. */
+#screen-mushaf.mus-wide .mus-page:not(.framed){max-width:none;width:100%;
+  box-shadow:none;padding:12px 12px;}
 /* حدُّ القصّ عند أسفل الجزء تمامًا — فلا يطلّ سطرُ الجزء التالي، والنقاطُ تقع في الشريط تحته */
 /* مؤشّرُ الجزء: نقاطٌ خافتةٌ أسفل الورقة، لا تلتقط لمسًا ولا تُرى إلّا بالعرض */
 #screen-mushaf .mus-seg{display:none;position:absolute;left:0;right:0;
