@@ -8214,6 +8214,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
     <button class="mus-edge left" type="button" onclick="musTurn(1)" aria-label="التالية">
       <span class="mus-chev">‹</span></button>
   </div>
+  <div class="mus-seg" id="musSeg" aria-hidden="true"></div>
   <div class="mus-hint" id="musHint">المس الصفحة لإظهار الأدوات</div>
   <div class="mus-foot">
     <button type="button" onclick="musTurn(-1)">السابق</button>
@@ -15848,6 +15849,9 @@ function musPaint(j){
   page.classList.add('settled');
   page.classList.remove('mus-wait');
   page.innerHTML = html + musFrame();
+  /* الرجوعُ إلى صفحةٍ سابقة يفتحها على آخر أجزائها؛ وما عداه على أوّلها */
+  _musSeg = (_musSegWant === 'last') ? 9999 : 0; _musSegWant = null;
+  _musSegs = [0]; page.style.marginTop = ''; page.style.clipPath = '';
   /* في المصحف المطبوع تقعان داخل إطار، فسطورُهما موسَّطةٌ لا ممدودة */
   page.classList.toggle('framed', _musPage <= 2);
   var sh = document.getElementById('musSheet');
@@ -15893,9 +15897,20 @@ function musPaintFlip(){
   });
 }
 var _turning = false, _musGhost = null, _musGhostT = null, _musDir = 0, _musVis = -1, _musTurnId = 0;
+/* أجزاءُ الصفحة بالعرض: إزاحاتُ بدايات الأجزاء، والجزءُ الحاليّ، وما يُطلب عند فتح الصفحة التالية */
+var _musSegs = [0], _musSeg = 0, _musSegWant = null, _segBusy = false, _segT = 0, _segId = 0, _musSegCH = 0;
+
+/* محورُ التقليب الفعليّ: بالعرض يكون جانبيًّا دائمًا، أيًّا كان الإعدادُ؛
+   فالإعدادُ «إلى الأعلى» يخصّ الوضعَ العموديّ فقط. */
+function musAxis(){ return musIsWide() ? 'h' : musFlip(); }
 
 function musEndTurn(){
   _musTurnId++;   /* تُبطل كلَّ مؤقّتٍ معلَّقٍ من حركةٍ سابقة */
+  if(_segBusy){
+    _segId++; clearTimeout(_segT); _segBusy = false;
+    var _pg = document.getElementById('musPage');
+    if(_pg){ _pg.style.opacity = ''; _pg.style.willChange = ''; musSegPaint(); }
+  }
   clearTimeout(_musGhostT);
   var _el = document.getElementById('musPage');
   if(_el){ _el.style.willChange = ''; _el.style.transition = ''; _el.style.transform = ''; }
@@ -15923,6 +15938,7 @@ function musBeginTurn(step, apply, vis){
   g.style.height = el.offsetHeight + 'px';
   g.style.left   = el.offsetLeft   + 'px';
   g.style.top    = el.offsetTop    + 'px';
+  g.style.marginTop = '0px';   /* إزاحةُ الجزء الحاليّ محسوبةٌ في top أصلًا */
   sheet.appendChild(g);
   _musGhost = g;
   /* ما أزاحه الإصبعُ بقي على الشبح، والجديدةُ تبدأ من موضعها */
@@ -15939,7 +15955,7 @@ function musSlide(){
   var el = document.getElementById('musPage'), g = _musGhost;
   if(!el || !g) return;
   /* إزاحةٌ أقصر: ‎٤٪‎ تكفي للدلالة على الجهة، و‎٦٪‎ كانت تُبطئ الإحساس */
-  var vert = musFlip() === 'v', ax = vert ? 'translateY(' : 'translateX(';
+  var vert = musAxis() === 'v', ax = vert ? 'translateY(' : 'translateX(';
   /* التقليب إلى الأعلى: التالية تدخل من أسفل والحاليّةُ تخرج إلى الأعلى */
   var out = vert ? (_musDir > 0 ? '-4%' : '4%') : (_musVis > 0 ? '4%' : '-4%');
   var inn = vert ? (_musDir > 0 ? '4%' : '-4%') : (_musVis > 0 ? '-4%' : '4%');
@@ -15984,7 +16000,7 @@ function musFsMap(){
 }
 function musFsKey(n){
   var scr = document.getElementById('screen-mushaf');
-  var bare = 'b';   /* القياسُ واحدٌ في الوضعين */
+  var bare = musIsWide() ? 'bw2' : 'b';   /* بالعرض: الورقةُ بعرض الشاشة فقياسُها غيرُ القديم */
   /* الطولُ يُقرَّب إلى عشرين بكسلًا: يكفي للتفريق بين الحالين، ولا يُنشئ
      مفتاحًا جديدًا لكلّ بكسلٍ يتغيّر بظهور شريط المتصفّح واختفائه. */
   var h = Math.round((window.innerHeight || 800) / 20) * 20;
@@ -16019,6 +16035,7 @@ function musFit(){
     page.style.maxWidth = cw ? cw + 'px' : '';
     page.style.setProperty('--mfs', cached + 'px');
     page.classList.add('settled');
+    musSegments();
     return;
   }
 
@@ -16063,6 +16080,7 @@ function musFit(){
       var mw = musFsMap(); mw[musFsKey(_musPage) + 'w'] = fw;
       try{ localStorage.setItem(MUS_FS, JSON.stringify(mw)); }catch(e){}
     }
+    musSegments();
   };
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(run).catch(run);
   else setTimeout(run, 240);
@@ -16265,11 +16283,96 @@ function musSheetScrolls(){
   var s = document.getElementById('screen-mushaf');
   return !!(s && s.scrollHeight > s.clientHeight + 4) || document.documentElement.scrollHeight > window.innerHeight + 4;
 }
+/* ═══ أجزاءُ الصفحة بالعرض ═══
+   الجوّالُ على جنبه لا يتّسع ارتفاعُه لخمسة عشر سطرًا بخطٍّ كبير. بدل التمرير الرأسيّ
+   تُقسَّم الصفحةُ على حدود الأسطر إلى أجزاءٍ متوازنةٍ، كلٌّ منها يملأ الشاشة،
+   ويُقلَّب بين الأجزاء جانبيًّا كما تُقلَّب الصفحات. وبعد آخر جزءٍ تأتي الصفحةُ التالية. */
+function musSegPaint(){
+  var page = document.getElementById('musPage');
+  if(!page) return;
+  var i = Math.max(0, Math.min(_musSeg, _musSegs.length - 1));
+  var multi = _musSegs.length > 1;
+  page.style.marginTop = multi && i > 0 ? (-_musSegs[i]) + 'px' : '';
+}
+function musSegments(){
+  var page = document.getElementById('musPage'), sheet = document.getElementById('musSheet');
+  if(!page || !sheet) return;
+  var keep = _musSeg;
+  page.style.marginTop = '';
+  if(!musIsWide()){ _musSegs = [0]; _musSeg = 0; musSegPaint(); return; }
+  var kids = [], c = page.children;
+  for(var q = 0; q < c.length; q++) if(!c[q].classList.contains('mus-frame')) kids.push(c[q]);
+  if(!kids.length){ _musSegs = [0]; _musSeg = 0; musSegPaint(); return; }
+  var cs = getComputedStyle(sheet);
+  _musSegCH = sheet.clientHeight;   /* يُقارَن به عند تغيّر الارتفاع (شريطُ المتصفّح يظهر ويختفي) */
+  var H = sheet.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+  function bottom(k){ return kids[k].offsetTop + kids[k].offsetHeight; }
+  function pack(limit){
+    var out = [], i = 0;
+    while(i < kids.length){
+      var start = i === 0 ? 0 : Math.max(0, kids[i].offsetTop - 6), j = i;
+      while(j + 1 < kids.length && bottom(j + 1) - start <= limit) j++;
+      out.push(start); i = j + 1;
+    }
+    return out;
+  }
+  var segs = pack(H);
+  _musSegs = segs;
+  _musSeg = Math.max(0, Math.min(keep, segs.length - 1));
+  musSegPaint();
+}
+/* يُرجع true إن كان التقليبُ داخل الصفحة نفسها (جزءٌ إلى جزء) */
+function musSegTurn(step, vis){
+  if(!musIsWide() || _musSegs.length < 2) return false;
+  var to = _musSeg + step;
+  if(to < 0 || to >= _musSegs.length) return false;
+  _musSeg = to;
+  var page = document.getElementById('musPage');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!page || reduce){ musSegPaint(); return true; }
+  var id = ++_segId; clearTimeout(_segT); _segBusy = true;
+  /* جهةُ الخروج: جهةُ الإصبع في السحب؛ وفي اللمس التاليةُ تخرج إلى اليسار */
+  var v = vis ? (vis > 0 ? 1 : -1) : (step > 0 ? -1 : 1);
+  var out = v > 0 ? '4%' : '-4%', inn = v > 0 ? '-4%' : '4%';
+  page.style.willChange = 'transform, opacity';
+  page.style.transition = 'transform .11s cubic-bezier(.4,0,1,1), opacity .1s ease';
+  page.style.transform = 'translateX(' + out + ')';
+  page.style.opacity = '0';
+  _segT = setTimeout(function(){
+    if(id !== _segId) return;
+    musSegPaint();
+    page.style.transition = 'none';
+    page.style.transform = 'translateX(' + inn + ')';
+    void page.offsetWidth;
+    page.style.transition = 'transform .17s cubic-bezier(.16,1,.3,1), opacity .15s ease';
+    page.style.transform = 'translateX(0)';
+    page.style.opacity = '1';
+    _segT = setTimeout(function(){
+      if(id !== _segId) return;
+      page.style.transition = ''; page.style.transform = ''; page.style.opacity = '';
+      page.style.willChange = ''; _segBusy = false;
+    }, 190);
+  }, 115);
+  return true;
+}
+/* قبل الانتقال إلى صفحةٍ أخرى: يُحدَّد الجزءُ الذي تُفتح عليه */
+function musSegWant(step){
+  var t = _musPage + step;
+  _musSegWant = (t >= 1 && t <= 604 && step < 0) ? 'last' : null;
+}
+
 function musTurn(step, vis){
   var h = document.getElementById('musHint');
   if(h) h.classList.remove('show');
   /* تقليبٌ متتابعٌ والحركةُ قائمة: تُقطع ويُنتقل فورًا — الأحدثُ يغلب ولا يضيع لمسٌ */
-  if(_turning){ musEndTurn(); mushafGo(step); return; }
+  if(_turning){
+    musEndTurn();
+    if(musSegTurn(step, vis)) return;
+    musSegWant(step); mushafGo(step); return;
+  }
+  /* بالعرض: أجزاءُ الصفحة أوّلًا، ثم الصفحةُ التالية أو السابقة */
+  if(musSegTurn(step, vis)) return;
+  musSegWant(step);
   if(step > 0 && _musFrom && _musTo && _musPage >= _musTo){ mushafGo(step); return; }
   musBeginTurn(step, function(){ mushafGo(step); }, vis);
 }
@@ -16408,7 +16511,7 @@ function musReleaseAwake(){
   }
   function settleBack(){
     var el = document.getElementById('musPage');
-    if(!el || !el.style.transform) return;
+    if(!el || _segBusy || !el.style.transform) return;
     el.style.transition = 'transform .16s cubic-bezier(.16,1,.3,1)';
     el.style.transform = '';
     setTimeout(function(){ if(!_turning) el.style.transition = ''; }, 190);
@@ -16423,9 +16526,9 @@ function musReleaseAwake(){
   /* الورقةُ تتبع الإصبعَ خفيفًا (٣٥٪ من المسافة، وحدٌّ أقصى ٣٦px) —
      لا أكثر، فلا تُزاح عن مكانها ولا يتغيّر قياسُها */
   document.addEventListener('touchmove', function(e){
-    if(!on || !inSheet || _turning || reduced() || e.touches.length !== 1) return;
+    if(!on || !inSheet || _turning || _segBusy || reduced() || e.touches.length !== 1) return;
     var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
-    var V = musFlip() === 'v', a = V ? dy : dx, b = V ? dx : dy;
+    var V = musAxis() === 'v', a = V ? dy : dx, b = V ? dx : dy;
     if(!drag){
       if(V && musSheetScrolls()) return;
       if(Math.abs(a) > 14 && Math.abs(a) > Math.abs(b) * 1.6) drag = true; else return;
@@ -16443,7 +16546,7 @@ function musReleaseAwake(){
     var wasDrag = drag; drag = false;
     var t = e.changedTouches[0];
     var dx = t.clientX - x0, dy = t.clientY - y0;
-    var V = musFlip() === 'v', a = V ? dy : dx, b = V ? dx : dy;
+    var V = musAxis() === 'v', a = V ? dy : dx, b = V ? dx : dy;
     if(V && musSheetScrolls()) a = 0;
     if(Math.abs(a) < 55 || Math.abs(a) < Math.abs(b) * 1.6){
       if(wasDrag) settleBack();
@@ -16457,7 +16560,7 @@ function musReleaseAwake(){
     /* جانبًا: يمينٌ = التالية. وإلى الأعلى: سحبٌ للأعلى = التالية */
     if(V) musTurn(dy < 0 ? 1 : -1, dy < 0 ? 1 : -1);
     else musTurn(dx > 0 ? 1 : -1, dx > 0 ? 1 : -1);
-    if(!_turning) settleBack();   /* مُنعت (حدُّ الوِرد) فتعود الورقةُ إلى مكانها */
+    if(!_turning && !_segBusy) settleBack();   /* مُنعت (حدُّ الوِرد) فتعود الورقةُ إلى مكانها */
   }, {passive:true});
 })();
 
@@ -16468,7 +16571,7 @@ function musReleaseAwake(){
   function open(){ var s = document.getElementById('screen-mushaf'); return s && !s.classList.contains('hidden'); }
   function typing(t){ return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable); }
   document.addEventListener('wheel', function(e){
-    if(!open() || musFlip() !== 'v' || _turning || typing(e.target) || e.ctrlKey) return;
+    if(!open() || musAxis() !== 'v' || _turning || typing(e.target) || e.ctrlKey) return;
     if(!(e.target.closest && e.target.closest('#musSheet'))) return;
     var sh = document.getElementById('musSheet');
     if(sh && sh.scrollHeight > sh.clientHeight + 4){
@@ -16485,8 +16588,8 @@ function musReleaseAwake(){
     musTurn(st, st);
   }, {passive:false});
   document.addEventListener('keydown', function(e){
-    if(!open() || _turning || typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
-    var v = musFlip() === 'v', st = 0, k = e.key;
+    if(!open() || _turning || _segBusy || typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+    var v = musAxis() === 'v', st = 0, k = e.key;
     if(v){ if(k === 'ArrowDown' || k === 'PageDown' || k === ' ') st = 1; else if(k === 'ArrowUp' || k === 'PageUp') st = -1; }
     else { if(k === 'ArrowLeft') st = 1; else if(k === 'ArrowRight') st = -1; }
     if(!st) return;
@@ -17004,6 +17107,12 @@ function musRefit(force){
   if(!s || s.classList.contains('hidden')) return;
   var w = window.innerWidth, hh = window.innerHeight;
   var mismatch = s.classList.contains('mus-wide') !== musIsWide();
+  /* بالعرض: تغيّرٌ يسيرٌ في الارتفاع (شريطُ المتصفّح) لا يُعيد قياس الخطّ، لكن يُعاد تقطيعُ الأجزاء
+     كي لا يُقصّ سطرٌ عند أسفل الشاشة. */
+  if(!force && !mismatch && musIsWide()){
+    var _sh = document.getElementById('musSheet');
+    if(_sh && Math.abs(_sh.clientHeight - _musSegCH) > 2) musSegments();
+  }
   if(!force && !mismatch && w === _musW && Math.abs(hh - (window._musH || hh)) < 80) return;
   window._musH = hh;
   _musW = w;
@@ -23110,12 +23219,27 @@ body.zr-ashr-on .home-dock{
 #screen-mushaf .mus-wird{margin:4px 10px 5px;padding:5px 12px;border-radius:12px;}
 
 /* ═══ المصحف في الوضع الأفقي (جوّال) ═══ */
+/* بالعرض: لا تمريرَ رأسيًّا. آياتُ الصفحة تُقسَّم إلى أجزاءٍ على حدود الأسطر،
+   وكلُّ جزءٍ يملأ الشاشة، ويُقلَّب جانبيًّا كما تُقلَّب الصفحات (musSegments). */
 #screen-mushaf.mus-wide .mus-sheet{
-  overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start;
+  overflow:hidden;align-items:flex-start;
   padding-left:calc(2px + env(safe-area-inset-left,0px));
   padding-right:calc(2px + env(safe-area-inset-right,0px));
-  padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));}
-#screen-mushaf.mus-wide .mus-page{max-width:min(100%,640px);margin-inline:auto;min-height:0;height:auto;justify-content:flex-start;}
+  padding-bottom:0;padding-top:calc(2px + env(safe-area-inset-top,0px));}
+/* كمصحفٍ بعرض الشاشة: لا بطاقة ولا إطار، والخطُّ يملأ العرض، ويطلّ طرفُ السطر التالي أسفل الجزء */
+#screen-mushaf.mus-wide .mus-page:not(.framed){max-width:none;width:100%;border:0;border-radius:0;
+  box-shadow:none;padding:0 8px;}
+#screen-mushaf.mus-wide .mus-page:not(.framed) .mus-frame{display:none;}
+/* حدُّ القصّ عند أسفل الجزء تمامًا — فلا يطلّ سطرُ الجزء التالي، والنقاطُ تقع في الشريط تحته */
+/* مؤشّرُ الجزء: نقاطٌ خافتةٌ أسفل الورقة، لا تلتقط لمسًا ولا تُرى إلّا بالعرض */
+#screen-mushaf .mus-seg{display:none;position:absolute;left:0;right:0;
+  bottom:calc(3px + env(safe-area-inset-bottom,0px));z-index:3;
+  justify-content:center;gap:6px;direction:rtl;pointer-events:none;}
+#screen-mushaf.mus-wide .mus-seg.on{display:flex;}
+#screen-mushaf .mus-seg i{width:5px;height:5px;border-radius:50%;
+  background:var(--mband2);opacity:.28;transition:opacity .2s ease;}
+#screen-mushaf .mus-seg i.cur{opacity:.85;}
+#screen-mushaf.mus-wide .mus-page{margin-inline:auto;min-height:0;height:auto;justify-content:flex-start;}
 #screen-mushaf.mus-wide .mus-page .ln{margin-bottom:.22em;}
 #screen-mushaf.mus-wide .mus-page.framed{max-width:560px;margin-inline:auto;}
 /* الحافّتان تثبتان على جانبي الشاشة ولا تمضيان مع التمرير، وأضيق كي لا تحجبا النصّ */
