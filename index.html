@@ -16361,6 +16361,25 @@ function musSegTurn(step, vis){
   }, 115);
   return true;
 }
+/* بالعرض والقلبُ للأعلى: ينزلق المحتوى من موضع الإصبع إلى الجزء التالي بلا وميض */
+function musScrollCommit(step, dy){
+  var page = document.getElementById('musPage');
+  var to = _musSeg + step;
+  if(!page || _segBusy || _turning || _musSegs.length < 2 || to < 0 || to >= _musSegs.length) return false;
+  var delta = _musSegs[to] - _musSegs[_musSeg];     /* موجبةٌ إلى الأمام */
+  var id = ++_segId; clearTimeout(_segT); _segBusy = true;
+  _musSeg = to; musSegPaint();
+  page.style.transition = 'none';
+  page.style.transform = 'translateY(' + (dy + delta).toFixed(1) + 'px)';
+  void page.offsetWidth;
+  page.style.transition = 'transform .22s cubic-bezier(.16,1,.3,1)';
+  page.style.transform = 'translateY(0)';
+  _segT = setTimeout(function(){
+    if(id !== _segId) return;
+    page.style.transition = ''; page.style.transform = ''; _segBusy = false;
+  }, 240);
+  return true;
+}
 /* قبل الانتقال إلى صفحةٍ أخرى: يُحدَّد الجزءُ الذي تُفتح عليه */
 function musSegWant(step){
   var t = _musPage + step;
@@ -16536,12 +16555,14 @@ function musReleaseAwake(){
     var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
     var V = musAxis() === 'v', a = V ? dy : dx, b = V ? dx : dy;
     if(!drag){
-      if(Math.abs(a) > 14 && Math.abs(a) > Math.abs(b) * 1.6) drag = true; else return;
+      if(Math.abs(a) > (musIsWide() ? 6 : 14) && Math.abs(a) > Math.abs(b) * 1.6) drag = true; else return;
     }
     var el = document.getElementById('musPage');
     if(!el) return;
     el.style.transition = 'none';
-    el.style.transform = (V ? 'translateY(' : 'translateX(') + Math.max(-36, Math.min(36, a * 0.35)).toFixed(1) + 'px)';
+    /* بالعرض والقلبُ للأعلى: الصفحةُ تتبع الإصبعَ كاملًا كالتمرير الحيّ */
+    var fol = (V && musIsWide()) ? Math.max(-320, Math.min(320, a)) : Math.max(-36, Math.min(36, a * 0.35));
+    el.style.transform = (V ? 'translateY(' : 'translateX(') + fol.toFixed(1) + 'px)';
   }, {passive:true});
   document.addEventListener('touchcancel', function(){
     on = false; if(drag){ drag = false; settleBack(); }
@@ -16562,6 +16583,7 @@ function musReleaseAwake(){
          && !e.target.closest('.mts-marker')) musToggleBare();
       return;
     }
+    if(V && musIsWide() && musScrollCommit(dy < 0 ? 1 : -1, dy)) return;
     /* الاتجاهُ كما كان: يمينٌ = التالية. والورقةُ تمضي مع الإصبع */
     /* جانبًا: يمينٌ = التالية. وإلى الأعلى: سحبٌ للأعلى = التالية */
     if(V) musTurn(dy < 0 ? 1 : -1, dy < 0 ? 1 : -1);
@@ -20745,8 +20767,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-18-v255';
-  window.ZAHIM_VERSION = '2.5.5';
+  window.ZAHIM_STAMP = 'zahim-2026-12-18-v256';
+  window.ZAHIM_VERSION = '2.5.6';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
