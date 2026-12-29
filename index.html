@@ -20820,8 +20820,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-29-v258';
-  window.ZAHIM_VERSION = '2.5.8';
+  window.ZAHIM_STAMP = 'zahim-2026-12-29-v259';
+  window.ZAHIM_VERSION = '2.5.9';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -24196,11 +24196,57 @@ body:not(.theme-dark) .compass-station-label.is-current{fill:#14304F}
   svg.insertBefore(r, document.getElementById('compass-needle'));
   const nd=document.getElementById('compass-needle');
   nd.innerHTML='<g class="v1-orig">'+nd.innerHTML+'</g><g class="v1-needle">'+`
-   <path d="M200,80 L208,150 L200,200 Z" fill="#14304F"/><path d="M200,80 L192,150 L200,200 Z" fill="#3D6C94"/>
+   <path d="M200,96 L207.5,156 L200,200 Z" fill="#14304F"/><path d="M200,96 L192.5,156 L200,200 Z" fill="#3D6C94"/>
    <path d="M200,200 L205,212 L200,240 L195,212 Z" fill="#14304F"/>
-   <path d="M200,80 L208,150 L202,214 L205,218 L200,240 L195,218 L198,214 L192,150 Z" fill="none" stroke="url(#v1-brass)" stroke-width="1.2" stroke-linejoin="round"/>
+   <path d="M200,96 L207.5,156 L202,214 L205,218 L200,240 L195,218 L198,214 L192.5,156 Z" fill="none" stroke="url(#v1-brass)" stroke-width="1.2" stroke-linejoin="round"/>
    <circle cx="200" cy="200" r="11" fill="url(#v1-brass)" stroke="#7E5C25" stroke-width=".8"/>
    <circle cx="200" cy="200" r="5" fill="none" stroke="#7E5C25" stroke-width="1"/><circle cx="197.5" cy="197" r="1.8" fill="#FFF8E2"/>`+'</g>';
+ }
+ apply();
+})();
+</script>
+<!-- HOME: harmony with the compass -->
+<style>
+#screen-home #homeTagline.home-tagline{margin:0 16px !important;flex:0 0 auto}
+#screen-home #home-bg{display:flex;flex-direction:column}
+#screen-home #homeTagline{margin-top:auto !important}
+#screen-home #wird-circles-wrap{flex:0 0 auto;margin-top:auto}
+#screen-home .ros-card{margin:auto 16px !important;padding:8px 18px !important;min-height:0 !important;height:auto !important;border-radius:999px !important;
+  border:1.5px solid #CBA466 !important;box-shadow:0 0 0 4px rgba(203,164,102,.16),0 8px 18px rgba(122,94,34,.10) !important}
+#screen-home .ros-card::before,#screen-home .ros-card::after{display:none !important}
+#screen-home .ros-card > svg.ros{width:74px !important;height:74px !important}
+#screen-home .ros-card .ros-txt{align-items:center}
+#screen-home .ros-card .ros-kick{font-size:17px !important}
+#screen-home .ros-card .ros-bars{transform:none}
+#screen-home .ros-card .ros-bars i{width:18px !important}
+body:not(.theme-dark) #screen-home .ros-card{background:linear-gradient(180deg,#FFFBF0,#F6EDD8) !important}
+body:not(.theme-dark) #screen-home .ros-glass{opacity:1}
+body:not(.theme-dark) #screen-home .ros-pet:not(.on) .ros-glass{fill:#EBDCB6;stroke:#B8914E;stroke-width:1.6}
+body:not(.theme-dark) #screen-home .ros-card .ros-bars i:not(.on){background:#DFCC9F}
+/* الشريط السفلي: لوح واحد وأزرار بنفس أقراص البوصلة */
+#screen-home .home-dock{position:sticky;margin:auto 16px calc(8px + env(safe-area-inset-bottom)) !important;padding:6px !important;display:flex;gap:0;
+  border-radius:26px;border:1.5px solid #CBA466;box-shadow:0 0 0 4px rgba(203,164,102,.16),0 8px 18px rgba(122,94,34,.10)}
+body:not(.theme-dark) #screen-home .home-dock{background:linear-gradient(180deg,#FFFBF0,#F6EDD8) !important}
+#screen-home .home-dock .dock-btn{flex:1;background:none !important;border:0 !important;box-shadow:none !important;opacity:1 !important}
+#screen-home .home-dock .dock-btn + .dock-btn{border-inline-start:1px solid rgba(184,145,78,.30) !important;border-radius:0}
+#screen-home .home-dock .dock-btn svg{box-sizing:content-box;width:19px !important;height:19px !important;padding:8px;border-radius:50%;opacity:1 !important;
+  background:linear-gradient(150deg,#F7E8BD,#C9A15C);border:1px solid #9A7739;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 2px 4px rgba(122,94,34,.28)}
+#screen-home .home-dock .dock-btn svg,#screen-home .home-dock .dock-btn svg *{stroke:#4A3210 !important;color:#4A3210 !important}
+#screen-home .home-dock .dock-btn svg circle[stroke=none]{fill:#4A3210 !important}
+#screen-home .home-dock::before,#screen-home .home-dock::after,#screen-home .home-dock .dock-btn::before,#screen-home .home-dock .dock-btn::after{display:none !important}
+</style>
+<script>
+(function(){
+ const P=[[200,75],[330,153],[329,247],[200,325],[71,247],[70,153]];
+ function labels(){
+  document.querySelectorAll('#compass-labels .compass-station-label').forEach(t=>{ const i=+t.id.split('-')[1];
+   if(P[i]&&(+t.getAttribute('x')!==P[i][0]||+t.getAttribute('y')!==P[i][1])){t.setAttribute('x',P[i][0]);t.setAttribute('y',P[i][1]);}});
+ }
+ function apply(){
+  const ico=document.getElementById('compass-labels'), tag=document.getElementById('homeTagline'), wheel=document.getElementById('wird-circles-wrap');
+  if(!ico||!ico.children.length||!tag||!wheel) return setTimeout(apply,200);
+  wheel.parentNode.insertBefore(tag,wheel);
+  labels(); new MutationObserver(labels).observe(ico,{childList:true,subtree:true,attributes:true,attributeFilter:['x','y']});
  }
  apply();
 })();
