@@ -5210,6 +5210,44 @@ body.theme-dark .rx-tile.is-on .rx-medal-glyph{stroke:#F4DCA6;}
 
 
 button,input,select,textarea{font-family:'Amiri','Noto Naskh Arabic',serif}
+
+/* ═══ توحيدُ الليليّ: أخضرُ عميقٌ وذهب في كلّ الشاشات ═══ */
+html body.theme-dark .home-topbar{background:rgba(30,42,35,.86) !important;border-color:rgba(214,169,74,.26) !important}
+html body.theme-dark .ros-card{background:linear-gradient(165deg,#26332B,#18211C) !important;border:1px solid rgba(214,169,74,.40) !important}
+html body.theme-dark .ros-bars i.on{background:linear-gradient(90deg,#B8904A,#F3DCA0) !important}
+html body.theme-dark .home-dock{background:rgba(17,24,20,.96) !important}
+html body.theme-dark .qp-opt{background:linear-gradient(165deg,#222E27,#1A231F) !important}
+html body.theme-dark .qp-opt.active{background:linear-gradient(165deg,#3A4A36,#27352B) !important;border-color:#D6A94A !important}
+html body.theme-dark .qp-start-btn, html body.theme-dark .riyad-journey-btn, html body.theme-dark .fb-send-btn, html body.theme-dark .di-count-btn:not(.done-btn){
+  background:linear-gradient(160deg,#E6C784,#B8904A) !important;color:#17201B !important;box-shadow:0 4px 14px rgba(0,0,0,.35) !important}
+html body.theme-dark .riyad-action-btn{background:#222E27 !important;color:#EDEAE2 !important;border-color:rgba(214,169,74,.30) !important}
+html body.theme-dark .riyad-action-btn.is-fav{color:#F08A7C !important}
+html body.theme-dark .dsh-all{color:#E9DDBB !important;border-color:rgba(214,169,74,.45) !important}
+html body.theme-dark #screen-hadith summary, html body.theme-dark #screen-hadith [class*="note"], html body.theme-dark #screen-hadith [class*="reflect"]{color:#E9DDBB !important}
+/* لوحُ الصلاة: داخل إطار محراب، وبنودُه مصفوفةٌ تحت بعضها */
+html body .ps-sheet{top:56px;max-height:none;padding:64px 34px calc(22px + env(safe-area-inset-bottom)) !important;border:0 !important;border-radius:26px 26px 0 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 700' preserveAspectRatio='none' fill='none' stroke='%23B8904A' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.6' d='M10 700V150C10 90 110 48 180 8C250 48 350 90 350 150V700'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='.8' opacity='.55' d='M19 700V156C19 102 112 62 180 22C248 62 341 102 341 156V700'/%3E%3C/svg%3E") center top/100% 100% no-repeat,#FBF7EC !important}
+.ps-sheet .ps-grip{display:none}
+.ps-sheet .ps-head{flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ps-sheet .ps-times{gap:34px}
+.ps-sheet .ps-row{grid-template-columns:1fr !important;gap:9px}
+.ps-sheet .ps-cell{display:grid;grid-template-columns:44px 1fr auto;align-items:center;text-align:start;gap:12px;padding:11px 14px}
+.ps-sheet .ps-cell b{font-size:24px;text-align:center}
+.ps-sheet .ps-cell i{font-size:16px;text-align:start}
+.ps-sheet .ps-cell u{font-size:13px}
+html body.theme-dark .ps-sheet{background-color:#161F1A !important;box-shadow:0 -18px 44px rgba(0,0,0,.55) !important}
+html body.theme-dark .ps-sheet .ps-head{border-color:rgba(214,169,74,.25)}
+html body.theme-dark .ps-sheet .ps-name, html body.theme-dark .ps-sheet .ps-times b, html body.theme-dark .ps-sheet .ps-live b{color:#F3EBD6 !important}
+html body.theme-dark .ps-sheet :is(.ps-kicker,.ps-live i){color:#E6C784 !important}
+html body.theme-dark .ps-sheet :is(.ps-times span,.ps-live){color:#A9B3A8 !important}
+html body.theme-dark .ps-sheet .ps-live{background:rgba(214,169,74,.10) !important;border-color:rgba(214,169,74,.28) !important}
+html body.theme-dark .ps-sheet .ps-cell{background:#222E27 !important;border-color:rgba(214,169,74,.28) !important;box-shadow:none}
+html body.theme-dark .ps-sheet .ps-cell b, html body.theme-dark .ps-sheet .ps-cell i{color:#E6C784 !important}
+html body.theme-dark .ps-sheet .ps-cell u{color:#BFC6BA !important}
+html body.theme-dark .ps-sheet .ps-cell.lit{background:linear-gradient(165deg,#E6C784,#B8904A) !important}
+html body.theme-dark .ps-sheet .ps-cell.lit :is(b,i,u){color:#17201B !important}
+html body .ps-sheet .ps-row{background:none !important;border:0 !important;box-shadow:none !important}
+.ps-sheet .ps-row::before,.ps-sheet .ps-row::after{display:none !important}
 </style>
 <style>
   /* الانتقال لا يعمل إلا بعد أول رسم — فتُفتح الشاشة على حالها النهائية دائماً */
@@ -19794,11 +19832,17 @@ function hex2rgb(h){
       lastDay = dayStamp; lastKey = null;
     }
     var s=blendState(currentState(nowMin), nowMin);
+    /* الليليّ المختار يغلب لونَ الوقت */
+    if(document.body.classList.contains('theme-dark')){
+      s=Object.assign({}, s, {key:s.key, dark:true, wall:'#141D18', niche:'#1E2A23', ink:'#F6EFDC', soft:'rgba(246,239,220,.86)',
+        hair:'rgba(214,169,74,.24)', lightIn:'rgba(214,169,74,.16)', lightOut:'rgba(20,29,24,0)', wallOp:.10, dimOp:.10, litOp:.45, edgeOp:.70, edgeCol:'#C9963A'});
+    }
 
     el.dayProgress.style.strokeDasharray = LEN;
     el.dayProgress.style.strokeDashoffset = LEN - lengthAtMinute(nowMin);
 
-    if (s.key!==lastKey){
+    var paintKey=s.key+(document.body.classList.contains('theme-dark')?':n':'');
+    if (paintKey!==lastKey){
       var r=el.screen.style;
       r.setProperty('--ink', s.ink);
       r.setProperty('--ink-soft', s.soft);
@@ -19830,7 +19874,7 @@ function hex2rgb(h){
          موضعان يكتبان سطرًا واحدًا يعني شاشتين تختلفان. */
       lastStationKey = s.station;
       paintTimes(s.station);
-      lastKey = s.key;
+      lastKey = paintKey;
     }
     paintMarks(nowMin, s);
     paintCountdown(nowMin);
@@ -19891,6 +19935,7 @@ function hex2rgb(h){
     if (e.key==='Escape' && !el.layerHadith.classList.contains('hidden')) hideDetail();
   });
 
+  window.addEventListener('zx-mode', render);
   window.addEventListener('resize', fitStrip);
   window.addEventListener('orientationchange', function(){ setTimeout(fitStrip,150); });
 
@@ -20775,8 +20820,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2026-12-29-v257';
-  window.ZAHIM_VERSION = '2.5.7';
+  window.ZAHIM_STAMP = 'zahim-2026-12-29-v258';
+  window.ZAHIM_VERSION = '2.5.8';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -21842,6 +21887,7 @@ var MODE_FALLBACK = { teal:'calm', olive:'calm', sea:'calm', lapis:'calm', obsid
   }
 
   window.zxSetMode = function(m){
+    setTimeout(function(){ try{ window.dispatchEvent(new Event('zx-mode')); }catch(e){} },0);
     if(MODES.indexOf(m) === -1) m = 'calm';
     MODES.forEach(function(x){ document.body.classList.toggle('mode-' + x, x === m); });
     // الليليّ يستدعي theme-dark، فما بُني عليه من قواعد يتبعه بلا تكرار
@@ -24110,8 +24156,14 @@ body .compass-svg .compass-station-label{font-family:'Amiri',serif !important;fo
 body .compass-svg .compass-station-label.is-current{font-size:24px !important}
 body.zx-text-3 .compass-svg .compass-station-label{font-size:20.5px !important}
 /* النقش والعقرب الجديدان للأوضاع الفاتحة، والليلي يبقى على أصله */
-body.theme-dark #v1-face,body.theme-dark #v1-ring,body.theme-dark .v1-needle{display:none}
-body:not(.theme-dark) .v1-orig{display:none}
+.v1-orig{display:none}
+/* الليلي: النقش نفسه بخطوط ذهبية خافتة على الأخضر العميق، والعقرب ذهبي */
+body.theme-dark #v1-face > circle{display:none}
+body.theme-dark #v1-face > image{filter:invert(1) sepia(1) saturate(2.2) brightness(.95) contrast(1.35);mix-blend-mode:screen;opacity:.34}
+body.theme-dark .v1-needle [fill="#14304F"]{fill:#B8904A}
+body.theme-dark .v1-needle [fill="#3D6C94"]{fill:#F3DCA0}
+body.theme-dark #compass-svg image#sealMark{opacity:.62}
+body.theme-dark #compass-needle{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 </style>
 <!-- COMPASS V1: brass and ivory -->
 <style>
