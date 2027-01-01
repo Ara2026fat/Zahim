@@ -8288,7 +8288,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
   <div class="topbar">
     <button class="back-btn" onclick="closeTasbih()">↩︎ الرئيسية</button>
     <button type="button" class="back-btn" id="tsbShapeBtn" onclick="zxTasbihShapeToggle()"
-            aria-label="تبديل شكل اختيار الذكر">⇄ <span id="tsbShapeLabel">قوس الإبهام</span></button>
+            aria-label="تبديل شكل اختيار الذكر">⇄ <span id="tsbShapeLabel">لوحة الأذكار</span></button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/>
@@ -17615,7 +17615,7 @@ function tsbT(k){ try{ return ZahimI18n.t(k); }catch(e){ return k; } }
 
 /* سطرُ الدورات: خبرٌ لا حساب. لا سقفَ للعدّ. */
 function tsbRoundLine(n){
-  if(n === 0) return '';
+  return '';
   var r33 = Math.floor(n/33), r100 = Math.floor(n/100), rest = n % 33;
   var t = '<b>' + arNum(rest) + '</b> ' + tsbT('من') + ' ٣٣';
   if(r33)  t += ' · ' + arNum(r33) + ' ' + tsbT('دورة');
@@ -17827,7 +17827,7 @@ function tsbPick(id){
 function tsbTap(ev){
   if(window.__tsbSwiped) return;                 /* كانت سحبةً لا ضغطة */
   _tsbN++;
-  if(navigator.vibrate){ try{ navigator.vibrate(_tsbN % 33 === 0 ? [22,46,22,46,22] : 18); }catch(e){} }
+  if(navigator.vibrate){ try{ navigator.vibrate(18); }catch(e){} }
   var c = document.getElementById('tsbCount');
   if(c){ c.textContent = arNum(_tsbN); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
   var r = document.getElementById('tsbRound');
@@ -18596,7 +18596,7 @@ function showToast(msg){
       <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.2h15"/><path d="M7.6 19.2v-6.4M12 19.2V6.6M16.4 19.2v-9"/></svg></span><span class="zx-row-label">ميدان الطاعة<i>قَلِيلٌ دَائِمٌ خَيْرٌ مِنْ كَثِيرٍ مُنْقَطِعٍ</i></span><span class="zx-row-chev">←</span>
     </div>
     <div class="zx-row" onclick="zxTasbihShapeToggle()">
-      <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 19.2 8v8L12 20.4 4.8 16V8z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="zx-row-label">شكل التسبيح<i>قوسٌ في متناول الإبهام، أو عجلةٌ تُدار</i></span><span class="zx-row-value" id="zxTsbShape">قوس الإبهام</span>
+      <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 19.2 8v8L12 20.4 4.8 16V8z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="zx-row-label">شكل التسبيح<i>قوسٌ في متناول الإبهام، أو عجلةٌ تُدار</i></span><span class="zx-row-value" id="zxTsbShape">لوحة الأذكار</span>
     </div>
     <div class="zx-row" onclick="closeSettings(); setTimeout(openFeedbackScreen, 300);">
       <span class="zx-row-ic brass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.6a7.4 7.4 0 0 1-7.4 7.4H7.2L4 22.4v-4.9A7.4 7.4 0 0 1 4 12.6 7.4 7.4 0 0 1 11.4 5.2h1.2A7.4 7.4 0 0 1 20 12.6z"/></svg></span><span class="zx-row-label">تواصل مع مطوري زاحِم<i>ملاحظةٌ أو تصحيحٌ في نصّ</i></span><span class="zx-row-chev">←</span>
@@ -20820,8 +20820,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2027-01-01-v261';
-  window.ZAHIM_VERSION = '2.6.1';
+  window.ZAHIM_STAMP = 'zahim-2027-01-01-v262';
+  window.ZAHIM_VERSION = '2.6.2';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -22129,7 +22129,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'قوسُ الإبهام في متناول اليد، وعجلةُ الأذكار تُدار بالإبهام': 'The thumb arc sits within reach; the wheel turns with the thumb',
     'ملاحظةٌ أو تصحيحٌ في نصّ': 'A note, or a correction to a text',
     'شكل التسبيح': 'Tasbih layout',
-    'قوس الإبهام': 'Thumb arc',
+    'لوحة الأذكار': 'Dhikr board',
     'عجلة الأذكار': 'Dhikr wheel',
     'الصلاةُ قائمة': 'Time to pray',
     'اسمع أذان الفجر': 'Hear the Fajr adhan',
@@ -22274,7 +22274,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'مؤذّن ٢': 'Muazin 2',
     'الصلاة القادمة': 'Salat berikutnya',
     'شكل التسبيح': 'Tata letak tasbih',
-    'قوس الإبهام': 'Busur ibu jari',
+    'لوحة الأذكار': 'Papan zikir',
     'عجلة الأذكار': 'Roda zikir',
     'الصلاةُ قائمة': 'Sekarang waktu salat',
     'اسمع أذان الفجر': 'Dengar azan Subuh',
@@ -22419,7 +22419,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'مؤذّن ٢': 'Muazin 2',
     'الصلاة القادمة': 'Solat seterusnya',
     'شكل التسبيح': 'Susun atur tasbih',
-    'قوس الإبهام': 'Lengkung ibu jari',
+    'لوحة الأذكار': 'Papan zikir',
     'عجلة الأذكار': 'Roda zikir',
     'الصلاةُ قائمة': 'Kini waktu solat',
     'اسمع أذان الفجر': 'Dengar azan Subuh',
@@ -23953,12 +23953,12 @@ window.zxTasbihShapeToggle = function(){
        else localStorage.setItem('zahim_tasbih_shape', next); }catch(e){}
   zxPaintTsbShape();
   try{ if(typeof showToast === 'function')
-        showToast(next === 'arc' ? 'قوس الإبهام' : 'عجلة الأذكار'); }catch(e){}
+        showToast(next === 'arc' ? 'لوحة الأذكار' : 'عجلة الأذكار'); }catch(e){}
 };
 window.zxPaintTsbShape = function(){
   var cur = 'arc';
   try{ cur = localStorage.getItem('zahim_tasbih_shape') === 'reel' ? 'reel' : 'arc'; }catch(e){}
-  var t = cur === 'arc' ? 'قوس الإبهام' : 'عجلة الأذكار';
+  var t = cur === 'arc' ? 'لوحة الأذكار' : 'عجلة الأذكار';
   try{ if(window.ZahimI18n && ZahimI18n.t) t = ZahimI18n.t(t); }catch(e){}
   var el = document.getElementById('zxTsbShape');
   if(el) el.textContent = t;
@@ -24316,9 +24316,25 @@ body.theme-dark .myd-src{color:#C3CCBB !important}
 body.theme-dark .myd-share{color:#E8CB8A !important}
 #zxPane-adhan .zx-subpane[data-sub="adhan"] > .zx-row:first-child{grid-column:1 / -1}
 body.theme-dark #zxSheet .zx-row-ic,body.theme-dark .zx-pane .zx-row-ic{background:rgba(214,169,74,.16) !important;color:#F2D89A !important}
-#screen-tasbih .tsb-arc{bottom:.4rem}
-body:not(.tsb-wheel-on) #screen-tasbih .tsb-wrap .tsb-reset{bottom:12.6rem}
-@media (max-height:700px){body:not(.tsb-wheel-on) #screen-tasbih .tsb-stone{width:66px;height:66px}}
+/* لوحةُ الأذكار: شبكةٌ في وسط أسفل الشاشة يصلها الإبهامُ من أيّ يد */
+#screen-tasbih .tsb-arc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl;
+ left:0;right:0;margin:0 auto;max-width:380px;padding:0 16px;box-sizing:border-box;height:auto;bottom:.8rem}
+body.tsb-wheel-on #screen-tasbih .tsb-arc{display:none}
+#screen-tasbih .tsb-arc .tsb-seal{position:static !important;width:auto;min-height:50px;transform:none !important;
+ display:flex;align-items:center;justify-content:center;padding:4px 6px;border-radius:16px;
+ background:#FFFDF6;border:1px solid rgba(186,145,73,.40);box-shadow:0 3px 9px rgba(48,42,38,.08)}
+#screen-tasbih .tsb-arc .tsb-seal:last-child{grid-column:1/-1}
+#screen-tasbih .tsb-arc .tsb-seal .hex{display:none}
+#screen-tasbih .tsb-arc .tsb-seal small{position:static;transform:none;width:auto;margin:0;font-size:14px;line-height:1.3;color:#5C4718}
+#screen-tasbih .tsb-arc .tsb-seal[aria-pressed="true"]{background:linear-gradient(150deg,#2C6A93,#14304F);border-color:transparent}
+#screen-tasbih .tsb-arc .tsb-seal[aria-pressed="true"] small{color:#FFF8F0}
+body.theme-dark #screen-tasbih .tsb-arc .tsb-seal{background:#1F2B24;border-color:rgba(214,169,74,.35)}
+body.theme-dark #screen-tasbih .tsb-arc .tsb-seal small{color:#E8DFC6}
+body.theme-dark #screen-tasbih .tsb-arc .tsb-seal[aria-pressed="true"]{background:linear-gradient(150deg,#F0D595,#BA9149)}
+body.theme-dark #screen-tasbih .tsb-arc .tsb-seal[aria-pressed="true"] small{color:#1B231F}
+body:not(.tsb-wheel-on) #screen-tasbih .tsb-field{padding-top:2.6rem}
+body:not(.tsb-wheel-on) #screen-tasbih .tsb-wrap .tsb-reset{bottom:12.4rem}
+@media (max-height:700px){body:not(.tsb-wheel-on) #screen-tasbih .tsb-field{padding-top:.8rem} body:not(.tsb-wheel-on) #screen-tasbih .tsb-stone{width:66px;height:66px} body:not(.tsb-wheel-on) #screen-tasbih .tsb-wrap .tsb-reset{bottom:12.2rem}}
 :root:not(:has(body.theme-dark)){background:#F6F1E4}
 body:not(.theme-dark) .myd-src{color:#625845 !important}
 body:not(.theme-dark) .myd-share{color:#7A5E22 !important}
