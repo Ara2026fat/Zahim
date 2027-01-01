@@ -204,7 +204,7 @@
 <!-- ═══ تطبيقٌ قابل للتثبيت ═══ -->
 <link rel="manifest" href="manifest.webmanifest">
 <!-- نتولّى ألوانَنا بأنفسنا: بلا هذا يقلب أندرويدُ الصفحةَ قسرًا -->
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#14304F">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1A13">
 <meta name="application-name" content="زاحِم">
@@ -8161,7 +8161,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <div class="screen hidden" id="screen-fihris">
   <div class="fhr-app">
     <div class="fhr-hd">
-      <button class="back-btn" onclick="closeFihris()">↩ رجوع</button>
+      <button class="back-btn" onclick="closeFihris()">↩︎ رجوع</button>
       <div class="fhr-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -8202,7 +8202,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
   </div>
   <div class="mus-top" id="musTop">
   <div class="topbar">
-    <button class="back-btn" onclick="closeMushaf()">↩ رجوع</button>
+    <button class="back-btn" onclick="closeMushaf()">↩︎ رجوع</button>
     <!-- بابُ الفهرس: من فتح المصحفَ يتنقّل فيه. وموضعُه شريطُ
          الرجوع لا أدواتُ الرأس — فتلك تحت صفحة المصحف فلا تُلمس. -->
     <button class="back-btn fhr-open" type="button"
@@ -8271,7 +8271,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 
 <div class="screen hidden" id="screen-quran">
   <div class="topbar">
-    <button class="back-btn" onclick="closeQuranScreen()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeQuranScreen()">↩︎ الرئيسية</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
   <div class="quran-screen-hero">
@@ -8286,7 +8286,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <!-- ==================== شاشة الأذكار الجامعة ==================== -->
 <div class="screen hidden" id="screen-tasbih">
   <div class="topbar">
-    <button class="back-btn" onclick="closeTasbih()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeTasbih()">↩︎ الرئيسية</button>
     <button type="button" class="back-btn" id="tsbShapeBtn" onclick="zxTasbihShapeToggle()"
             aria-label="تبديل شكل اختيار الذكر">⇄ <span id="tsbShapeLabel">قوس الإبهام</span></button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات">
@@ -8324,7 +8324,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 
 <div class="screen hidden" id="screen-adhkar" style="background:var(--cream);">
   <div class="topbar" style="background:var(--topbar-bg);">
-    <button class="back-btn" onclick="closeAdhkarScreen()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeAdhkarScreen()">↩︎ الرئيسية</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
 
@@ -8364,7 +8364,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <!-- ==================== DHIKR SCREEN ==================== -->
 <div class="screen hidden" id="screen-dhikr">
   <div class="topbar">
-    <button class="back-btn" onclick="goHome()">↩ رجوع</button>
+    <button class="back-btn" onclick="goHome()">↩︎ رجوع</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
 
@@ -8393,7 +8393,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <!-- ==================== ميدان الطاعة (مخفية عن الرئيسية) ==================== -->
 <div class="screen hidden" id="screen-insights">
   <div class="topbar">
-    <button class="back-btn" onclick="closeInsightsScreen()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeInsightsScreen()">↩︎ الرئيسية</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
   <div id="maydanBody"></div>
@@ -8402,7 +8402,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <!-- ==================== شاشة حديث اليوم (الحديقة الروحية) ==================== -->
 <div class="screen hidden" id="screen-hadith">
   <div class="topbar">
-    <button class="back-btn" onclick="closeHadithScreen()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeHadithScreen()">↩︎ الرئيسية</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
 
@@ -8420,7 +8420,7 @@ body.theme-dark #screen-mushaf .mus-msg b{color:#141C17;}
 <!-- ==================== تواصل مع مطوري زاحِم ==================== -->
 <div class="screen hidden" id="screen-contact-dev">
   <div class="topbar">
-    <button class="back-btn" onclick="closeContactDevScreen()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeContactDevScreen()">↩︎ الرئيسية</button>
     <button type="button" class="htb-menu" onclick="openSettings()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.4" fill="var(--card-bg)"/><circle cx="15" cy="16" r="2.4" fill="var(--card-bg)"/></svg></button>
   </div>
 
@@ -8893,9 +8893,9 @@ ZahimI18n.load('en', {
 
   /* ── التنقّل ── */
   'الرئيسية': 'Home',
-  '↩ الرئيسية': '↩ Home',
+  '↩︎ الرئيسية': '↩︎ Home',
   'رجوع': 'Back',
-  '↩ رجوع': '↩ Back',
+  '↩︎ رجوع': '↩︎ Back',
   '‹ رجوع': '‹ Back',
   '‹ رحلتك': '‹ Your journey',
   'متابعة': 'Continue',
@@ -9072,7 +9072,7 @@ ZahimI18n.load('en', {
 
   /* ── المشاركة والتواصل ── */
   'مشاركة': 'Share',
-  '↗ مشاركة': '↗ Share',
+  '↗︎ مشاركة': '↗︎ Share',
   '⧉ نسخ': '⧉ Copy',
   '✎ تأملاتي': '✎ My reflections',
   'ملاحظاتي': 'My notes',
@@ -9441,8 +9441,8 @@ ZahimI18n.load('id', {
   'جارٍ التحميل…': 'Memuat…',
 
   /* التنقّل */
-  'الرئيسية': 'Beranda', '↩ الرئيسية': '↩ Beranda',
-  'رجوع': 'Kembali', '↩ رجوع': '↩ Kembali', '‹ رجوع': '‹ Kembali',
+  'الرئيسية': 'Beranda', '↩︎ الرئيسية': '↩︎ Beranda',
+  'رجوع': 'Kembali', '↩︎ رجوع': '↩︎ Kembali', '‹ رجوع': '‹ Kembali',
   '‹ رحلتك': '‹ Perjalanan Kita',
   'متابعة': 'Lanjutkan', 'إغلاق': 'Tutup', '✕ إغلاق': '✕ Tutup',
   'التالي ›': 'Berikutnya ›', '‹ السابق': '‹ Sebelumnya',
@@ -9558,7 +9558,7 @@ ZahimI18n.load('id', {
   'قطر': 'Qatar', 'الكويت': 'Kuwait', 'تركيا': 'Turki',
 
   /* المشاركة */
-  'مشاركة': 'Bagikan', '↗ مشاركة': '↗ Bagikan', '⧉ نسخ': '⧉ Salin',
+  'مشاركة': 'Bagikan', '↗︎ مشاركة': '↗︎ Bagikan', '⧉ نسخ': '⧉ Salin',
   '✎ تأملاتي': '✎ Renungan Pribadi', 'ملاحظاتي': 'Catatan Pribadi', 'شخصي': 'Pribadi',
   'مشاركة المواقيت': 'Bagikan waktu salat',
   'تواصل مع مطوري زاحِم': 'Hubungi tim Zahim',
@@ -9838,8 +9838,8 @@ ZahimI18n.load('ms', {
       'Hanya nama dan negara anda — tanpa e-mel, tanpa kata laluan. Boleh dibiarkan kosong.',
   'جارٍ التحميل…': 'Memuatkan…',
 
-  'الرئيسية': 'Utama', '↩ الرئيسية': '↩ Utama',
-  'رجوع': 'Kembali', '↩ رجوع': '↩ Kembali', '‹ رجوع': '‹ Kembali',
+  'الرئيسية': 'Utama', '↩︎ الرئيسية': '↩︎ Utama',
+  'رجوع': 'Kembali', '↩︎ رجوع': '↩︎ Kembali', '‹ رجوع': '‹ Kembali',
   '‹ رحلتك': '‹ Perjalanan Kita',
   'متابعة': 'Teruskan', 'إغلاق': 'Tutup', '✕ إغلاق': '✕ Tutup',
   'التالي ›': 'Seterusnya ›', '‹ السابق': '‹ Sebelumnya',
@@ -9946,7 +9946,7 @@ ZahimI18n.load('ms', {
   'الهيئة المصرية': 'Pihak Berkuasa Mesir', 'كراتشي': 'Karachi', 'دبي': 'Dubai',
   'قطر': 'Qatar', 'الكويت': 'Kuwait', 'تركيا': 'Turki',
 
-  'مشاركة': 'Kongsi', '↗ مشاركة': '↗ Kongsi', '⧉ نسخ': '⧉ Salin',
+  'مشاركة': 'Kongsi', '↗︎ مشاركة': '↗︎ Kongsi', '⧉ نسخ': '⧉ Salin',
   '✎ تأملاتي': '✎ Renungan Peribadi', 'ملاحظاتي': 'Catatan Peribadi', 'شخصي': 'Peribadi',
   'مشاركة المواقيت': 'Kongsi waktu solat',
   'تواصل مع مطوري زاحِم': 'Hubungi pasukan Zahim',
@@ -12419,7 +12419,7 @@ function renderRiyadLessonView(wrap, lesson, isJourney){
     '<div class="riyad-action-row">' +
       '<button class="riyad-action-btn' + (fav ? ' is-fav' : '') + '" onclick="toggleRiyadFavorite(\'' + cid + '\')">' + (fav ? '♥' : '♡') + '</button>' +
       '<button class="riyad-action-btn" onclick="copyRiyadHadith(\'' + cid + '\')">⧉ نسخ</button>' +
-      '<button class="riyad-action-btn" onclick="shareRiyadHadith(\'' + cid + '\')">↗ مشاركة</button>' +
+      '<button class="riyad-action-btn" onclick="shareRiyadHadith(\'' + cid + '\')">↗︎ مشاركة</button>' +
     '</div>' +
 
     (lesson.practicalLesson ? '<div class="riyad-section-label">شرح مختصر</div><div class="riyad-info-card">' + lesson.practicalLesson + '</div>' : '') +
@@ -17645,8 +17645,8 @@ function tsbDrawArc(){
     b.type = 'button';
     b.className = 'tsb-seal';
     b.setAttribute('aria-pressed', String(x.id === _tsbId));
-    b.style.left = (50 + R*Math.cos(a)) + '%';
-    b.style.top  = (72 + R*Math.sin(a)) + '%';
+    b.style.left = (88 - i*(76/Math.max(1,TSB_WORDS.length-1))) + '%';
+    b.style.top  = (i % 2 ? 34 : 72) + '%';
     /* كان يُختصر إلى «صلاة» لئلّا يلتفّ سطرين فيدفع القوس. والاختصارُ
        يُلبس: «صلاة» تُفهم صلاةً مكتوبة. فالاسمُ يُتمّ، والالتفافُ يُعالج
        في التنسيق: الاسمُ خارجَ مجرى التخطيط فلا يدفع شيئًا. */
@@ -18162,7 +18162,7 @@ function showToast(msg){
 <!-- ═══ لوحُ الصلاة ═══ ما قبلَها وما بعدَها في موضعٍ واحد.
      يُعرض تذكيرًا لا محاسبة: لا نسبةَ ولا شريطَ إنجاز. -->
 <div class="ps-back" id="psBack" onclick="closePrayerSheet()"></div>
-<button type="button" class="ps-home" id="psHome" onclick="closePrayerSheet(false, true)">↩ الرئيسية</button>
+<button type="button" class="ps-home" id="psHome" onclick="closePrayerSheet(false, true)">↩︎ الرئيسية</button>
 <div class="ps-sheet" id="psSheet" role="dialog" aria-modal="true" aria-labelledby="psName">
   <div class="ps-grip"></div>
   <div class="ps-head">
@@ -18229,7 +18229,7 @@ function showToast(msg){
 
 <div class="screen hidden" id="screen-qibla">
   <div class="topbar">
-    <button class="back-btn" onclick="closeQibla()">↩ الرئيسية</button>
+    <button class="back-btn" onclick="closeQibla()">↩︎ الرئيسية</button>
   </div>
 
   <div id="zqScene">
@@ -18265,7 +18265,7 @@ function showToast(msg){
 
       <!-- بابُ الرئيسيّة: يظهر في المحراب وفي اللوح معًا،
          فمن دخل المواقيتَ وجد طريقَ العودة حيثما كان. -->
-    <button type="button" class="mih-home" id="mihHome" onclick="goHome()">↩ الرئيسية</button>
+    <button type="button" class="mih-home" id="mihHome" onclick="goHome()">↩︎ الرئيسية</button>
   <svg class="arch" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <pattern id="girih" width="78" height="78" patternUnits="userSpaceOnUse">
@@ -18376,7 +18376,7 @@ function showToast(msg){
     <!-- زرُّ إغلاق اللوح: يظهر مفتوحًا فقط، إذ يُخفي اللوحُ رأسَ الشاشة -->
     <button type="button" class="strip-close" id="stripClose"
             onclick="document.getElementById('screen-mihrab').classList.remove('board-open')"
-            aria-label="إغلاق المواقيت">↩ المحراب</button>
+            aria-label="إغلاق المواقيت">↩︎ المحراب</button>
     <div class="strip-cols" id="stripCols"></div>
     <div class="strip-foot" onclick="sharePrayerTimesCard()" title="مشاركة المواقيت">
       <span class="sf-label" id="cdLabel"></span><span class="sf-value" id="cdValue"></span>
@@ -20820,8 +20820,8 @@ window.addEventListener('popstate', function(){
 
   window.zxEditWho = function(){ try{ zwOpen(); }catch(e){} };
   /* يُقرأ الختمُ من رابط تسجيل العامل، فلا يُكتب في موضعين */
-  window.ZAHIM_STAMP = 'zahim-2027-01-01-v260';
-  window.ZAHIM_VERSION = '2.6.0';
+  window.ZAHIM_STAMP = 'zahim-2027-01-01-v261';
+  window.ZAHIM_VERSION = '2.6.1';
   /* دورةٌ ثلاثيّة: كما هو → يومٌ قبل → يومٌ بعد */
   window.zrCycle = function(){
     var v = (typeof zrShift === 'function') ? zrShift() : 0;
@@ -22068,7 +22068,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'تاريخُ النسخة التي بين يديك': 'Date of the build you have',
     'قوسٌ في متناول الإبهام، أو عجلةٌ تُدار': 'An arc within thumb reach, or a wheel you turn',
     'ملاحظةٌ أو تصحيحٌ في نصّ': 'A note, or a correction to a text',
-    '↩ المحراب': '↩ Mihrab',
+    '↩︎ المحراب': '↩︎ Mihrab',
     'الاتّجاهُ محسوبٌ بدقّة من موقعك إلى الكعبة.': 'The direction is computed precisely from your location to the Kaaba.',
     'لكنّ حسّاسَ الهاتف يتأثّر بالحديد: الخرسانةُ المسلَّحة والأبوابُ والأجهزةُ تزيغ بالإبرة درجاتٍ كثيرة.': 'But the phone sensor is disturbed by iron: reinforced concrete, doors and appliances can swing the needle by many degrees.',
     'فإن أردتَ الدقّة: اخرج إلى فضاءٍ بعيدًا عن البنيان، وأبعِد الهاتفَ عن كلّ معدن، ثمّ حرّكه على شكل ٨ ليُعايِر نفسَه.': 'For accuracy: step outside away from buildings, keep the phone clear of metal, then move it in a figure-8 to let it calibrate.',
@@ -22226,7 +22226,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'قوسٌ في متناول الإبهام، أو عجلةٌ تُدار': 'Busur dalam jangkauan ibu jari, atau roda yang diputar',
     'ملاحظةٌ أو تصحيحٌ في نصّ': 'Catatan, atau koreksi pada teks',
     'على شاشتك كأيّ تطبيق': 'Di layar utama seperti aplikasi lain',
-    '↩ المحراب': '↩ Mihrab',
+    '↩︎ المحراب': '↩︎ Mihrab',
     'الاتّجاهُ محسوبٌ بدقّة من موقعك إلى الكعبة.': 'Arah dihitung dengan tepat dari lokasi Anda ke Ka’bah.',
     'لكنّ حسّاسَ الهاتف يتأثّر بالحديد: الخرسانةُ المسلَّحة والأبوابُ والأجهزةُ تزيغ بالإبرة درجاتٍ كثيرة.': 'Namun sensor ponsel terganggu oleh besi: beton bertulang, pintu dan peralatan dapat menyimpangkan jarum puluhan derajat.',
     'فإن أردتَ الدقّة: اخرج إلى فضاءٍ بعيدًا عن البنيان، وأبعِد الهاتفَ عن كلّ معدن، ثمّ حرّكه على شكل ٨ ليُعايِر نفسَه.': 'Untuk akurasi: keluarlah ke ruang terbuka jauh dari bangunan, jauhkan ponsel dari logam, lalu gerakkan membentuk angka 8 untuk kalibrasi.',
@@ -22371,7 +22371,7 @@ html[lang="ms"] .home-tagline{font-family:'Amiri','Noto Naskh Arabic',serif;font
     'قوسٌ في متناول الإبهام، أو عجلةٌ تُدار': 'Lengkung dalam jangkauan ibu jari, atau roda yang diputar',
     'ملاحظةٌ أو تصحيحٌ في نصّ': 'Nota, atau pembetulan pada teks',
     'على شاشتك كأيّ تطبيق': 'Pada skrin utama seperti mana-mana apl',
-    '↩ المحراب': '↩ Mihrab',
+    '↩︎ المحراب': '↩︎ Mihrab',
     'الاتّجاهُ محسوبٌ بدقّة من موقعك إلى الكعبة.': 'Arah dikira dengan tepat dari lokasi anda ke Kaabah.',
     'لكنّ حسّاسَ الهاتف يتأثّر بالحديد: الخرسانةُ المسلَّحة والأبوابُ والأجهزةُ تزيغ بالإبرة درجاتٍ كثيرة.': 'Namun penderia telefon terganggu oleh besi: konkrit bertetulang, pintu dan perkakas boleh memesongkan jarum berpuluh darjah.',
     'فإن أردتَ الدقّة: اخرج إلى فضاءٍ بعيدًا عن البنيان، وأبعِد الهاتفَ عن كلّ معدن، ثمّ حرّكه على شكل ٨ ليُعايِر نفسَه.': 'Untuk ketepatan: keluar ke ruang terbuka jauh dari bangunan, jauhkan telefon dari logam, kemudian gerakkannya bentuk 8 untuk menentukur.',
@@ -23611,7 +23611,7 @@ global.zaToggle=function(){
 };
 function zaLabel(){
   var v=document.getElementById('zaState');
-  if(v) v.textContent = on() ? T('يعمل') : T('صامت');
+  if(v){ v.textContent = on() ? 'يعمل' : 'صامت'; try{ ZahimI18n.applyTo(v); }catch(e){} }
   var m = mode();
   var w=document.getElementById('zaVoice');
   if(w){
@@ -24237,7 +24237,7 @@ body:not(.theme-dark) #screen-home .home-dock{background:linear-gradient(180deg,
 </style>
 <script>
 (function(){
- const P=[[200,75],[330,153],[329,247],[200,325],[71,247],[70,153]];
+ const P=[[200,75],[330,153],[329,241],[200,325],[71,241],[70,153]];
  function labels(){
   document.querySelectorAll('#compass-labels .compass-station-label').forEach(t=>{ const i=+t.id.split('-')[1];
    if(P[i]&&(+t.getAttribute('x')!==P[i][0]||+t.getAttribute('y')!==P[i][1])){t.setAttribute('x',P[i][0]);t.setAttribute('y',P[i][1]);}});
@@ -24260,14 +24260,12 @@ body:not(.theme-dark) #screen-home .home-dock{background:linear-gradient(180deg,
 #screen-home:has(#slwBar:not([hidden])) .ros-card{padding-block:5px !important}
 #screen-home:has(#slwBar:not([hidden])) .ros-card > svg.ros{width:52px !important;height:52px !important}
 @media (max-height:700px){#screen-home:has(#slwBar:not([hidden])) #homeTagline{display:none !important}}
+@media (prefers-color-scheme:dark){:root{color-scheme:only light}}
+/* بلا إطارٍ حول أسماء البوصلة: المتصفّحاتُ التي تقلب الألوان قسرًا تحوّله إلى بقعةٍ تطمس الاسم */
+body .compass-svg .compass-station-label{stroke:none !important;stroke-width:0 !important}
 </style>
 <script>
 (function(){
- /* نقول للمتصفّح صراحةً: الألوانُ ألوانُنا، فلا تقلبها */
- var meta=document.querySelector('meta[name="color-scheme"]');
- function scheme(){ var v=document.body.classList.contains('theme-dark')?'only dark':'only light'; if(meta&&meta.content!==v) meta.content=v; }
- scheme(); new MutationObserver(scheme).observe(document.body,{attributes:true,attributeFilter:['class']});
-
  /* حارسُ المصحف: لا يخرج سطرٌ من الإطار مهما كبّر الجوّالُ الخطَّ أو كان القياسُ المحفوظ قديمًا */
  function guard(){
   var s=document.getElementById('screen-mushaf'), p=document.getElementById('musPage');
@@ -24299,6 +24297,44 @@ body:not(.theme-dark) #screen-home .home-dock{background:linear-gradient(180deg,
   if(mq.matches&&!s.classList.contains('bare')&&typeof musToggleBare==='function') musToggleBare();
  }
  if(mq&&mq.addEventListener) mq.addEventListener('change',function(){ setTimeout(turned,300); });
+})();
+</script>
+<!-- v2.6.1: night readability (iPhone), status bar -->
+<style>
+:root:has(body.theme-dark){background:#141B17 !important}
+body.theme-dark .tsb-wheel-list{--green:#F2D89A}
+body.theme-dark .tsb-stone,body.theme-dark .tsb-seal[aria-pressed="true"] .hex{background:linear-gradient(150deg,#F0D595,#A98542) !important}
+body.theme-dark .tsb-seal:not([aria-pressed="true"]) .hex{background:linear-gradient(150deg,#33463B,#1F2D26) !important}
+body.theme-dark .tsb-seal:not([aria-pressed="true"]) .pip{background:#C9A75F !important}
+body.theme-dark .tsb-reset{color:#E8DFC6 !important;border-color:rgba(214,169,74,.45) !important}
+body.theme-dark .riyad-personal-tag{color:#F2D89A !important;background:rgba(214,169,74,.16) !important}
+body.theme-dark .zx-owner-ar{color:#F2D89A !important}
+body.theme-dark .jum-mark{background:linear-gradient(160deg,#E7C682,#BA9149) !important;color:#1B231F !important}
+.myd-src{font-size:12.5px !important;opacity:1 !important}
+.myd-share{opacity:1 !important}
+body.theme-dark .myd-src{color:#C3CCBB !important}
+body.theme-dark .myd-share{color:#E8CB8A !important}
+#zxPane-adhan .zx-subpane[data-sub="adhan"] > .zx-row:first-child{grid-column:1 / -1}
+body.theme-dark #zxSheet .zx-row-ic,body.theme-dark .zx-pane .zx-row-ic{background:rgba(214,169,74,.16) !important;color:#F2D89A !important}
+#screen-tasbih .tsb-arc{bottom:.4rem}
+body:not(.tsb-wheel-on) #screen-tasbih .tsb-wrap .tsb-reset{bottom:12.6rem}
+@media (max-height:700px){body:not(.tsb-wheel-on) #screen-tasbih .tsb-stone{width:66px;height:66px}}
+:root:not(:has(body.theme-dark)){background:#F6F1E4}
+body:not(.theme-dark) .myd-src{color:#625845 !important}
+body:not(.theme-dark) .myd-share{color:#7A5E22 !important}
+#screen-hadith p,#screen-quran p{text-wrap:balance}
+#screen-tasbih .tsb-seal small{width:68px;font-size:11.2px}
+body.theme-dark .zx-pane .zx-row,body.theme-dark .zx-pane .zx-card,body.theme-dark #screen-quran [class*="card"],body.theme-dark .zx-pane button{border-top-color:rgba(214,169,74,.28) !important}
+</style>
+<script>
+(function(){
+ /* شريطُ الحالة يتبع لونَ الصفحة: ليليٌّ مع الليل ونهاريٌّ مع النهار */
+ var metas=[].slice.call(document.querySelectorAll('meta[name="theme-color"]')), last='';
+ function paint(){
+  var c=document.body.classList.contains('theme-dark')?'#141B17':'#F6F1E4';
+  if(c===last) return; last=c; metas.forEach(function(m){ m.content=c; });
+ }
+ paint(); new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
